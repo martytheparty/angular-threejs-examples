@@ -10,7 +10,7 @@ import { VizAnimation } from '../classes/viz.animation.class';
 import { ControlsService } from './controls-service';
 import { GroupData, SceneData, ThreeGroup } from '../interfaces';
 import { ClockService } from './clock-service';
-import { MaterialClass } from '../classes/material/material-class';
+import { MaterialClass, MaterialType } from '../classes/material/material-class';
 import { ImportService } from './import-service';
 import { GeometryClass } from '../classes/geometry/geometry-class';
 
@@ -19,7 +19,7 @@ export class SceneService {
     animationCount = 0;
     selectedGroup: undefined | ThreeGroup;
     currentMesh: string = "";
-    currentMaterial: string = "";
+    currentMaterial: MaterialType | "" = "";
     allGroups: ThreeGroup[] = [];
     controlsService: ControlsService = inject(ControlsService);
     clockService: ClockService = inject(ClockService);
@@ -119,7 +119,6 @@ export class SceneService {
     }
 
     updateSelectedMesh(): void {
-        console.log("Update the current mesh ", this.currentMesh);
         if (this.currentMesh !== this.controlsService.selectedMeshSignal()) {
             this.currentMesh = this.controlsService.selectedMeshSignal();
             const group = this.selectedGroup?.group;
@@ -131,7 +130,6 @@ export class SceneService {
                 group.add(mesh);
             }
         }
-
     }
 
     updateSelectedGroup(): void {
@@ -139,6 +137,7 @@ export class SceneService {
             let name = this.selectedGroup.group.userData['name'] ;
             const currentData: GroupData = {
                 name,
+                material: this.controlsService.selectedMaterialSignal(),
                 rotateX: this.controlsService.x(),
                 rotateY: this.controlsService.y(),
                 rotateZ: this.controlsService.z(),
@@ -203,6 +202,7 @@ export class SceneService {
         const star = this.meshClass.getStarMesh();
         const groupData: GroupData = {
             name,
+            material: 'phong',
             rotateX: 0,
             rotateY: 0,
             rotateZ: 0,
@@ -240,6 +240,7 @@ export class SceneService {
         //const star = this.meshClass.getStarMesh();
         const groupData: GroupData = {
             name,
+            material: 'phong',
             rotateX: 0,
             rotateY: 0,
             rotateZ: 0,
@@ -280,6 +281,7 @@ export class SceneService {
         const group = new THREE.Group();
         const groupData: GroupData = {
             name,
+            material: 'phong',
             rotateX: 0,
             rotateY: 0,
             rotateZ: 0,

@@ -5,6 +5,7 @@ import {
 } from '@angular/core';
 import { fromEvent } from 'rxjs';
 import { GroupData, ThreeGroup } from '../interfaces';
+import { MaterialType } from '../classes/material/material-class';
 
 @Injectable({
   providedIn: 'root',
@@ -52,13 +53,13 @@ export class ControlsService {
   selectedMeshSignal: WritableSignal<string> = signal<string>("");
   selectedMesh: string = "";
 
-  selectedMaterialSignal: WritableSignal<string> = signal<string>("");
-  selectedMaterial: string = "";
+  selectedMaterialSignal: WritableSignal<MaterialType | ""> = signal<MaterialType | "">("");
 
   groups: WritableSignal<ThreeGroup[]> = signal<ThreeGroup[]>([]);
 
   reset(userData: GroupData): void {
     this.groupName.set(userData.name);
+    this.selectedMaterialSignal.set(userData.material);
     this.x.set(userData.rotationX);
     this.y.set(userData.rotationY);
     this.z.set(userData.rotationZ);
@@ -105,9 +106,8 @@ export class ControlsService {
     this.selectedMesh = meshName;
   }
 
-  setSelectedMaterial(materialName: string): void {
+  setSelectedMaterial(materialName: MaterialType): void {
     this.selectedMaterialSignal.set(materialName);
-    this.selectedMaterial = materialName;
   }
 
   setSelectedAttribute(attribute: 'rotation'|'position'|'color'): void {
@@ -216,6 +216,10 @@ export class ControlsService {
 
   setClearcoatRoughness(clearcoatRoughness: number): void {
     this.clearcoatRoughness.set(clearcoatRoughness);
+  }
+
+  setMaterial(material: MaterialType): void {
+    this.selectedMaterialSignal.set(material);
   }
 
 }

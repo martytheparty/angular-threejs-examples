@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ControlsService } from '../../services/controls-service';
-import { MaterialClass } from '../../classes/material/material-class';
+import { MaterialClass, MaterialType } from '../../classes/material/material-class';
 import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
@@ -16,7 +16,7 @@ export class MaterialPanelComponent {
   readonly MaterialClass = MaterialClass;
 
   selectMaterial(event: Event): void {
-    const material = (event.target as HTMLSelectElement).value;
+    const material = (event.target as HTMLSelectElement).value as MaterialType;
     this.controlsService.setSelectedMaterial(material);
   }
 

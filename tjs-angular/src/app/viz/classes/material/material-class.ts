@@ -1,16 +1,19 @@
 import * as THREE from 'three';
 
+export type MaterialType =
+    ReturnType<typeof MaterialClass.getList>[number];
+
 export class MaterialClass {
-    static getList(): string[] {
+    static getList() {
         return [
-        'basic',
-        'normal',
-        'lambert',
-        'phong',
-        'standard',
-        'physical',
-        'toon'
-        ];
+            'basic',
+            'normal',
+            'lambert',
+            'phong',
+            'standard',
+            'physical',
+            'toon'
+        ] as const;
     }
 
     // ✅ MeshBasicMaterial

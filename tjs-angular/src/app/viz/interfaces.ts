@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { MaterialType } from './classes/material/material-class';
 
 export interface ThreeGroup {
   name: string;
@@ -28,6 +29,7 @@ export interface GroupData {
   metalness: number;
   clearcoat: number;
   clearcoatRoughness: number;
+  material: MaterialType | '';
 }
 
 export interface SceneData {
