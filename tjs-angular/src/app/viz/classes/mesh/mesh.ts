@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { GeometryClass } from '../geometry/geometry-class';
 import { MaterialClass } from '../material/material-class';
 
+export type MeshType =
+    ReturnType<typeof MeshClass.getList>[number];
+
 export class MeshClass {
   GeometryClass = GeometryClass;
 
@@ -18,7 +21,7 @@ export class MeshClass {
             'shrinking helix',
             'triangle',
             '2lathe'
-        ];
+        ] as const;
     }
 
   getMeshFunction(meshName: string): () => THREE.Mesh {

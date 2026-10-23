@@ -40,7 +40,7 @@
                 <select (change)="selectMesh($event)">
                     <option></option>
                     @for(meshOption of MeshClass.getList(); track meshOption) {
-                        <option value="{{meshOption}}">{{meshOption}}</option>
+                        <option [selected]="meshOption === controlsService.selectedMeshSignal()" value="{{meshOption}}">{{meshOption}}</option>
                     }
                 </select>
             </td>

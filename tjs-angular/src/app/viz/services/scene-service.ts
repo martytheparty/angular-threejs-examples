@@ -137,6 +137,7 @@ export class SceneService {
             let name = this.selectedGroup.group.userData['name'] ;
             const currentData: GroupData = {
                 name,
+                mesh: this.controlsService.selectedMeshSignal(),
                 material: this.controlsService.selectedMaterialSignal(),
                 rotateX: this.controlsService.x(),
                 rotateY: this.controlsService.y(),
@@ -202,6 +203,7 @@ export class SceneService {
         const star = this.meshClass.getStarMesh();
         const groupData: GroupData = {
             name,
+            mesh: "star",
             material: 'phong',
             rotateX: 0,
             rotateY: 0,
@@ -240,6 +242,7 @@ export class SceneService {
         //const star = this.meshClass.getStarMesh();
         const groupData: GroupData = {
             name,
+            mesh: "star",
             material: 'phong',
             rotateX: 0,
             rotateY: 0,
@@ -281,6 +284,7 @@ export class SceneService {
         const group = new THREE.Group();
         const groupData: GroupData = {
             name,
+            mesh: "star",
             material: 'phong',
             rotateX: 0,
             rotateY: 0,
@@ -350,11 +354,6 @@ export class SceneService {
                             if (mesh.type === 'Mesh') {
                                 this.handleMesh(mesh, currentGroup);
                             }
-
-
-
-
-
                             animation.animate(time);
                         } 
                 }

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ControlsService } from '../../services/controls-service';
-import { MeshClass } from '../../classes/mesh/mesh';
+import { MeshClass, MeshType } from '../../classes/mesh/mesh';
 
 @Component({
   selector: 'app-mesh-panel-component',
@@ -23,7 +23,7 @@ export class MeshPanelComponent {
   }
 
   selectMesh(event: Event): void {
-    const mesh = (event.target as HTMLSelectElement).value;
+    const mesh = (event.target as HTMLSelectElement).value as MeshType;
     this.controlsService.setSelectedMesh(mesh);
   }
 

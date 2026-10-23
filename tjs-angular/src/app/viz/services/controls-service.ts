@@ -6,6 +6,7 @@ import {
 import { fromEvent } from 'rxjs';
 import { GroupData, ThreeGroup } from '../interfaces';
 import { MaterialType } from '../classes/material/material-class';
+import { MeshType } from '../classes/mesh/mesh';
 
 @Injectable({
   providedIn: 'root',
@@ -50,8 +51,7 @@ export class ControlsService {
 
   selectedAttribute: WritableSignal<'rotation'|'position'|'color'> = signal<'rotation'|'position'>('rotation');
 
-  selectedMeshSignal: WritableSignal<string> = signal<string>("");
-  selectedMesh: string = "";
+  selectedMeshSignal: WritableSignal<MeshType | ""> = signal<string>("");
 
   selectedMaterialSignal: WritableSignal<MaterialType | ""> = signal<MaterialType | "">("");
 
@@ -59,6 +59,7 @@ export class ControlsService {
 
   reset(userData: GroupData): void {
     this.groupName.set(userData.name);
+    this.selectedMeshSignal.set(userData.mesh);
     this.selectedMaterialSignal.set(userData.material);
     this.x.set(userData.rotationX);
     this.y.set(userData.rotationY);
@@ -103,7 +104,6 @@ export class ControlsService {
 
   setSelectedMesh(meshName: string): void {
     this.selectedMeshSignal.set(meshName);
-    this.selectedMesh = meshName;
   }
 
   setSelectedMaterial(materialName: MaterialType): void {
