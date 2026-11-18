@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { CurveClass } from '../curve/curve-class';
 
 
 // Geometry categories used by this platform:
@@ -32,9 +33,10 @@ export class GeometryClass {
         'box',
         'sphere',
         'capsule',
+        'tube',
+        'extrude'
         // 'torus',
         // 'torusKnot',
-        // 'tube',
         // 'gear',
         // 'star',
         // 'square'
@@ -42,6 +44,27 @@ export class GeometryClass {
     }
 
     // Self Contained Geometries
+
+    static getExtrudeGeometry(
+        shape: THREE.Shape,
+        depth: number,
+        bevelEnabled: boolean,
+        bevelThickness: number,
+        bevelSize: number
+    ): THREE.ExtrudeGeometry {
+
+        const geometry = new THREE.ExtrudeGeometry(shape, {
+            depth,
+            bevelEnabled,
+            bevelThickness,
+            bevelSize,
+        });
+
+        geometry.center();
+
+        return geometry;
+
+    }
 
     static getBoxGeometry(
         width : number = 1, 
@@ -107,6 +130,23 @@ export class GeometryClass {
 
         return geometry;
     };
+
+    static getTubeGeometry(tubularSegments: number, radius: number, radialSegments: number, closed: boolean): THREE.TubeGeometry
+    {
+
+        const curve = CurveClass.getCurveFunction("catmullromcurve3");
+
+        const geometry = new THREE.TubeGeometry(
+        curve(),
+        tubularSegments,
+        radius,
+        radialSegments,
+        closed,
+        );
+
+        return geometry;
+
+    }
 
     static scaleToFit(object: THREE.Object3D, size = 3): void {
         const box = new THREE.Box3().setFromObject(object);

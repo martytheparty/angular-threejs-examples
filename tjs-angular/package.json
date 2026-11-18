@@ -27,7 +27,11 @@
     "animation-component": "ng g c viz/components/animation-component",
     "mesh-panel-component": "ng g c viz/mesh-panel-component",
     "material-panel-component": "ng g c viz/components/material-panel-component",
-    "light-panel-component": "ng g c viz/components/light-panel-component"
+    "light-panel-component": "ng g c viz/components/light-panel-component",
+    "curve-class": "ng g class viz/classes/curve/curve-class",
+    "shape-class": "ng g class viz/classes/shape/shape-class",
+    "point-class": "ng g class viz/classes/point/point-class",
+    "two-point-class": "ng g class viz/classes/twopoint/two-point-class"
   },
   "private": true,
   "packageManager": "npm@10.8.2",

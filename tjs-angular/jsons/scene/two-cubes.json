@@ -6,7 +6,7 @@
   },
   "geometries": [
     {
-      "uuid": "0ae24fb9-954b-44e7-9d07-c4246fe1ad7a",
+      "uuid": "717da7a0-d8c6-41e1-a98a-e90957fba8bc",
       "type": "BoxGeometry",
       "width": 1,
       "height": 1,
@@ -16,7 +16,7 @@
       "depthSegments": 1
     },
     {
-      "uuid": "9c10fe57-2916-406b-856b-bd846bd14eff",
+      "uuid": "393b53af-a7f1-4e3e-87b9-38f08859bff5",
       "type": "BoxGeometry",
       "width": 1,
       "height": 1,
@@ -28,10 +28,10 @@
   ],
   "materials": [
     {
-      "uuid": "65177508-90a3-4ebb-9dda-9187e5ad56f2",
+      "uuid": "3f181cf2-dc96-4ece-a452-84bcf8491921",
       "type": "MeshPhysicalMaterial",
       "color": 16711680,
-      "roughness": 0.1,
+      "roughness": 1,
       "metalness": 0,
       "sheen": 0,
       "sheenColor": 0,
@@ -40,7 +40,7 @@
       "emissiveIntensity": 0,
       "specularIntensity": 1,
       "specularColor": 16777215,
-      "clearcoat": 0,
+      "clearcoat": 0.1,
       "clearcoatRoughness": 0,
       "dispersion": 0,
       "iridescence": 0,
@@ -58,7 +58,7 @@
         "XYZ"
       ],
       "envMapIntensity": 1,
-      "reflectivity": 0.49999999999999983,
+      "reflectivity": 0.5,
       "transmission": 0,
       "thickness": 0,
       "attenuationColor": 16777215,
@@ -66,7 +66,7 @@
       "blendColor": 0
     },
     {
-      "uuid": "33a8be77-ad76-47ff-b475-ff81b8df382b",
+      "uuid": "bc89fbf6-7fee-424d-8979-3634b26c0026",
       "type": "MeshPhysicalMaterial",
       "color": 16711680,
       "roughness": 1,
@@ -96,7 +96,7 @@
         "XYZ"
       ],
       "envMapIntensity": 1,
-      "reflectivity": 0.5,
+      "reflectivity": 0.49999999999999983,
       "transmission": 0,
       "thickness": 0,
       "attenuationColor": 16777215,
@@ -109,7 +109,7 @@
     "type": "Scene",
     "userData": {
       "name": "Simple ThreeJS Scene",
-      "backgroundColor": "#FFFFFF"
+      "backgroundColor": "#000000"
     },
     "layers": 1,
     "matrix": [
@@ -135,7 +135,7 @@
       1,
       0
     ],
-    "background": 16777215,
+    "background": 0,
     "children": [
       {
         "uuid": "37b6f1f4-6b2e-483b-81c0-c662ff8a9eee",
@@ -172,11 +172,13 @@
         "type": "Group",
         "userData": {
           "name": "red cube",
+          "mesh": "cube",
+          "material": "physical",
           "rotateX": 0,
           "rotateY": 0,
           "rotateZ": 0,
           "rotationX": 0,
-          "rotationY": 0,
+          "rotationY": 1,
           "rotationZ": 0,
           "positionX": -1,
           "positionY": 0,
@@ -187,25 +189,26 @@
           "eIntensity": 0,
           "roughness": 0,
           "metalness": 0,
-          "clearcoat": 0,
+          "clearcoat": 1,
+          "clearcoatRoughness": 0.1,
           "wireframe": false,
           "animationRotationX": 0,
-          "animationRotationY": 0,
+          "animationRotationY": 1,
           "animationRotationZ": 0
         },
         "layers": 1,
         "matrix": [
-          1,
+          -0.7889983067488653,
           0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
+          0.6143953710335255,
           0,
           0,
           1,
+          0,
+          0,
+          -0.6143953710335255,
+          0,
+          -0.7889983067488653,
           0,
           -1,
           0,
@@ -219,7 +222,7 @@
         ],
         "children": [
           {
-            "uuid": "08671eaa-17af-438c-90b0-af645fff4354",
+            "uuid": "fbaf4017-c675-44ca-bc63-0fc1a96f5492",
             "type": "Mesh",
             "layers": 1,
             "matrix": [
@@ -245,8 +248,8 @@
               1,
               0
             ],
-            "geometry": "0ae24fb9-954b-44e7-9d07-c4246fe1ad7a",
-            "material": "65177508-90a3-4ebb-9dda-9187e5ad56f2"
+            "geometry": "717da7a0-d8c6-41e1-a98a-e90957fba8bc",
+            "material": "3f181cf2-dc96-4ece-a452-84bcf8491921"
           }
         ]
       },
@@ -255,10 +258,12 @@
         "type": "Group",
         "userData": {
           "name": "red cube right",
+          "mesh": "cube",
+          "material": "physical",
           "rotateX": 0,
           "rotateY": 0,
           "rotateZ": 0,
-          "rotationX": 0,
+          "rotationX": 1,
           "rotationY": 0,
           "rotationZ": 0,
           "positionX": 1,
@@ -272,7 +277,7 @@
           "metalness": 0,
           "clearcoat": 1,
           "wireframe": false,
-          "animationRotationX": 0,
+          "animationRotationX": 1,
           "animationRotationY": 0,
           "animationRotationZ": 0
         },
@@ -283,12 +288,12 @@
           0,
           0,
           0,
-          1,
+          -0.7889983067488653,
+          -0.6143953710335255,
           0,
           0,
-          0,
-          0,
-          1,
+          0.6143953710335255,
+          -0.7889983067488653,
           0,
           1,
           0,
@@ -302,7 +307,7 @@
         ],
         "children": [
           {
-            "uuid": "70f6bef2-cc95-4e1d-9ef9-77f3dd1aacf8",
+            "uuid": "4736948a-63bf-4908-9cef-515a55e20be7",
             "type": "Mesh",
             "layers": 1,
             "matrix": [
@@ -328,8 +333,8 @@
               1,
               0
             ],
-            "geometry": "9c10fe57-2916-406b-856b-bd846bd14eff",
-            "material": "33a8be77-ad76-47ff-b475-ff81b8df382b"
+            "geometry": "393b53af-a7f1-4e3e-87b9-38f08859bff5",
+            "material": "bc89fbf6-7fee-424d-8979-3634b26c0026"
           }
         ]
       },
