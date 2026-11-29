@@ -134,7 +134,7 @@ export class MeshClass {
 
   getStarMesh(): THREE.Mesh {
     const star = ShapeClass.getStar();
-    const geometry = GeometryClass.getExtrudeGeometry(star, .5, true, .1, .1);
+    const geometry = GeometryClass.getGeometryFunction('star')();
 
     return new THREE.Mesh(geometry, this.getMaterial());
   }

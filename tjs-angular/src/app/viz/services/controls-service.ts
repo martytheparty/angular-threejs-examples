@@ -1,12 +1,14 @@
 import { 
   signal,
   Injectable,
-  WritableSignal
+  WritableSignal,
+  untracked
 } from '@angular/core';
 import { fromEvent } from 'rxjs';
 import { GroupData, ThreeGroup } from '../interfaces';
 import { MaterialType } from '../classes/material/material-class';
 import { MeshType } from '../classes/mesh/mesh';
+import { GeometryType } from '../classes/geometry/geometry-class';
 
 @Injectable({
   providedIn: 'root',
@@ -54,6 +56,7 @@ export class ControlsService {
   selectedMeshSignal: WritableSignal<MeshType | ""> = signal<string>("");
 
   selectedMaterialSignal: WritableSignal<MaterialType | ""> = signal<MaterialType | "">("");
+  selectedGeometrySignal: WritableSignal<GeometryType | ""> = signal<GeometryType | "">("");
 
   groups: WritableSignal<ThreeGroup[]> = signal<ThreeGroup[]>([]);
 
@@ -61,6 +64,7 @@ export class ControlsService {
     this.groupName.set(userData.name);
     this.selectedMeshSignal.set(userData.mesh);
     this.selectedMaterialSignal.set(userData.material);
+    this.selectedGeometrySignal.set(userData.geometry);
     this.x.set(userData.rotationX);
     this.y.set(userData.rotationY);
     this.z.set(userData.rotationZ);
@@ -104,6 +108,14 @@ export class ControlsService {
 
   setSelectedMesh(meshName: string): void {
     this.selectedMeshSignal.set(meshName);
+    // geometry makes no sense at this point
+    this.selectedGeometrySignal.set("");
+  }
+
+  setSelectedGeometry(geometry: GeometryType): void {
+    this.selectedGeometrySignal.set(geometry);
+    // mesh makes no sense at this point
+    this.selectedMeshSignal.set("");
   }
 
   setSelectedMaterial(materialName: MaterialType): void {

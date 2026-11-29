@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { MaterialType } from './classes/material/material-class';
 import { MeshType } from './classes/mesh/mesh';
+import { GeometryType } from './classes/geometry/geometry-class';
 
 export interface ThreeGroup {
   name: string;
@@ -32,6 +33,7 @@ export interface GroupData {
   clearcoatRoughness: number;
   material: MaterialType | '';
   mesh: MeshType | '';
+  geometry: GeometryType | '';
 }
 
 export interface SceneData {

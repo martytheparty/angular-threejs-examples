@@ -12,7 +12,7 @@ import { GroupData, SceneData, ThreeGroup } from '../interfaces';
 import { ClockService } from './clock-service';
 import { MaterialClass, MaterialType } from '../classes/material/material-class';
 import { ImportService } from './import-service';
-import { GeometryClass } from '../classes/geometry/geometry-class';
+import { GeometryClass, GeometryType } from '../classes/geometry/geometry-class';
 
 @Service()
 export class SceneService {
@@ -20,6 +20,7 @@ export class SceneService {
     selectedGroup: undefined | ThreeGroup;
     currentMesh: string = "";
     currentMaterial: MaterialType | "" = "";
+    currentGeometry: GeometryType | "" = "";
     allGroups: ThreeGroup[] = [];
     controlsService: ControlsService = inject(ControlsService);
     clockService: ClockService = inject(ClockService);
@@ -30,7 +31,7 @@ export class SceneService {
 
     renderer = new THREE.WebGLRenderer({ antialias: true });
     scene: THREE.Scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(70, this.width / this.height, 0.01, 20);
+    camera = new THREE.PerspectiveCamera(70, this.width / this.height, 0.01, 1000);
 
     lightClass: LightClass = new LightClass();
     meshClass: MeshClass = new MeshClass();
@@ -44,10 +45,7 @@ export class SceneService {
     constructor() {
         this.camera.position.z = 5;
         this.renderer.setSize(this.width, this.height);
-
         this.initializeAnimation();
-
-
         this.scene.add(this.ambientLight);
 
         effect(
@@ -80,6 +78,8 @@ export class SceneService {
                 this.controlsService.roughness();
                 this.controlsService.metalness();
                 this.controlsService.selectedMaterialSignal();
+                this.controlsService.selectedGeometrySignal();
+
                 this.updateSelectedMesh();
                 this.updateSelectedMaterial();
             
@@ -105,16 +105,26 @@ export class SceneService {
     }
 
     updateSelectedMaterial(): void {
-        console.log("Update the current material", this.currentMaterial, this.controlsService.selectedMaterialSignal());
-        if (this.currentMaterial != this.controlsService.selectedMaterialSignal()) {
+        if (
+            this.currentMaterial != this.controlsService.selectedMaterialSignal()
+            || this.currentGeometry != this.controlsService.selectedGeometrySignal()
+        ) {
             this.currentMaterial = this.controlsService.selectedMaterialSignal();
+            this.currentGeometry = this.controlsService.selectedGeometrySignal();
             const group = this.selectedGroup?.group;
             if (group) {
                 const materialFunction = MaterialClass.getMaterialFunction(this.currentMaterial);
                 const material = materialFunction();
+
+                // I need to add a get geometry function... I think
+                //const geometryFunction = GeometryClass.ge
                 const mesh: THREE.Mesh = group.children[0] as THREE.Mesh;
                 mesh.material = material;
-            }
+                if (this.currentGeometry !== "") {
+                    const geometry = GeometryClass.getGeometryFunction(this.currentGeometry);
+                    mesh.geometry = geometry();
+                }
+             }
         }
     }
 
@@ -123,7 +133,7 @@ export class SceneService {
             this.currentMesh = this.controlsService.selectedMeshSignal();
             const group = this.selectedGroup?.group;
 
-            if (group) {
+            if (group && this.currentMesh) {
                 const meshFunction = this.meshClass.getMeshFunction(this.currentMesh);
                 const mesh = meshFunction();
                 group.remove(group.children[0]);
@@ -138,6 +148,7 @@ export class SceneService {
             const currentData: GroupData = {
                 name,
                 mesh: this.controlsService.selectedMeshSignal(),
+                geometry: this.controlsService.selectedGeometrySignal(),
                 material: this.controlsService.selectedMaterialSignal(),
                 rotateX: this.controlsService.x(),
                 rotateY: this.controlsService.y(),
@@ -205,6 +216,7 @@ export class SceneService {
             name,
             mesh: "star",
             material: 'phong',
+            geometry: '',
             rotateX: 0,
             rotateY: 0,
             rotateZ: 0,
@@ -244,6 +256,7 @@ export class SceneService {
             name,
             mesh: "star",
             material: 'phong',
+            geometry: '',
             rotateX: 0,
             rotateY: 0,
             rotateZ: 0,
@@ -286,6 +299,7 @@ export class SceneService {
             name,
             mesh: "star",
             material: 'phong',
+            geometry: "",
             rotateX: 0,
             rotateY: 0,
             rotateZ: 0,

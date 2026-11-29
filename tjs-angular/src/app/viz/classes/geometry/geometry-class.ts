@@ -1,5 +1,18 @@
 import * as THREE from 'three';
+import {
+    Brush,
+    Evaluator,
+    SUBTRACTION,
+    INTERSECTION
+} from 'three-bvh-csg';
+
 import { CurveClass } from '../curve/curve-class';
+import { ShapeClass } from '../shape/shape-class';
+
+
+
+export type GeometryType =
+    ReturnType<typeof GeometryClass.getList>[number];
 
 
 // Geometry categories used by this platform:
@@ -34,16 +47,53 @@ export class GeometryClass {
         'sphere',
         'capsule',
         'tube',
-        'extrude'
+        'star',
+        'dalek',
+        'cylinder'
         // 'torus',
         // 'torusKnot',
         // 'gear',
-        // 'star',
         // 'square'
         ];
     }
 
-    // Self Contained Geometries
+    static getGeometryFunction(geometryName: string): 
+    () => 
+        THREE.ExtrudeGeometry | 
+        THREE.BoxGeometry | 
+        THREE.CapsuleGeometry | 
+        THREE.SphereGeometry |
+        THREE.TubeGeometry |
+        THREE.CylinderGeometry |
+        THREE.BufferGeometry
+    {
+        if (geometryName === 'box') {
+            return this.getBoxGeometry.bind(this);
+        } else if (geometryName === 'star') {
+            return this.getStarGeometry.bind(this);
+        } else if (geometryName === 'capsule') {
+            return this.getCapsuleGeometry.bind(this);
+        } else if (geometryName === 'star') {
+            return this.getStarGeometry.bind(this);
+        } else if (geometryName === 'tube') {
+            return this.getTubeGeometry.bind(this);
+        } else if (geometryName === 'sphere') {
+            return this.getSphereGeometry.bind(this);
+        } else if (geometryName === 'dalek') {
+            return this.getDalekGeometry.bind(this);
+        } else if (geometryName === 'cylinder') {
+            return this.getCylinderGeometry.bind(this);
+        }
+
+        return this.getBoxGeometry.bind(this);
+    }
+
+    static getStarGeometry() {
+        const star = ShapeClass.getStar();
+        const geometry = GeometryClass.getExtrudeGeometry(star, .5, true, .1, .1);
+
+        return geometry;
+    }
 
     static getExtrudeGeometry(
         shape: THREE.Shape,
@@ -111,17 +161,150 @@ export class GeometryClass {
         return geometry;
     }
 
+    static getCylinderGeometry(
+    radiusTop: number = 1,
+    radiusBottom: number = 1,
+    height: number = 1,
+    radialSegments: number = 32,
+    heightSegments: number = 1,
+    openEnded: boolean = false,
+    center: boolean = true
+    ): THREE.CylinderGeometry {
+
+        const geometry = new THREE.CylinderGeometry(
+            radiusTop,
+            radiusBottom,
+            height,
+            radialSegments,
+            heightSegments,
+            openEnded
+        );
+
+        if (center) {
+            geometry.center();
+        }
+
+        return geometry;
+    }
+
+    static getDalekGeometry(): THREE.BufferGeometry {
+        // Create a sphere geometry - which is basically the outer shell
+        const headGeometry = this.getSphereGeometry(
+                                    50,
+                                    128,
+                                    64
+                                );
+        // Create a box that will define what part of the head we keep... everything else is discarded.
+        const keepAreaGeometry = this.getBoxGeometry(
+                                    100,
+                                    50,
+                                    100
+                                );
+
+        // Create the cylinder geometry for the bottom recess.
+        const bottomRecessGeometry = this.getCylinderGeometry(
+            42.8, // 47 mm wide at top
+            47, // 47 mm wide at bottom
+            20  // 20 mm top
+        );
+
+        // Create a cylinder for the top opening.
+        const topOpeningGeometry = this.getCylinderGeometry(
+            19.15,
+            19.15,
+            60,
+            96
+        );
+
+        // Create the geometry for the eyestock hole.
+        const eyeStockHoleGeometry = this.getCylinderGeometry(
+            2,
+            2,
+            20
+        );
+
+
+        // Brush as a solid object that you can use in a Boolean geometry operation.
+
+        // Prepare the sphere geometry for CSG operations.
+        const headBrush = new Brush(headGeometry);
+        headBrush.updateMatrixWorld();
+
+        
+        // Create a CSG brush to intersect with the sphere, keeping its upper half.
+        // Create the clipping volume used to intersect the sphere.
+        const keepAreaBrush = new Brush(keepAreaGeometry);
+        keepAreaBrush.position.y = 25;
+        keepAreaBrush.updateMatrixWorld();     
+
+
+        // Create a CSG brush for the bottom recess cutter.
+        const bottomRecessBrush = new Brush(bottomRecessGeometry);
+        bottomRecessBrush.position.y = 10;
+        bottomRecessBrush.updateMatrixWorld();  
+
+        // Create a CSG brush for the top opening.
+        const topOpeningBrush = new Brush(topOpeningGeometry);
+        topOpeningBrush.position.y = 25;
+        topOpeningBrush.updateMatrixWorld();
+
+        // Create a CSG brush for the side hole.
+        const eyeStockHoleBrush = new Brush(eyeStockHoleGeometry);
+        eyeStockHoleBrush.rotation.x = Math.PI / 2;
+        eyeStockHoleBrush.position.set(0, 7, 50);
+        eyeStockHoleBrush.updateMatrixWorld();
+
+        const evaluator = new Evaluator();
+
+        const  hemisphereResult = evaluator.evaluate(
+            headBrush,
+            keepAreaBrush,
+            INTERSECTION
+        );
+
+        const headWithRecessResult = evaluator.evaluate(
+            hemisphereResult,
+            bottomRecessBrush,
+            SUBTRACTION
+        );
+
+        const headWithRecessAndTopHoleResult = evaluator.evaluate(
+            headWithRecessResult,
+            topOpeningBrush,
+            SUBTRACTION
+        );
+
+        const headWithRecessAndTopAndEyestockHoleResult = evaluator.evaluate(
+            headWithRecessAndTopHoleResult,
+            eyeStockHoleBrush,
+            SUBTRACTION
+        );
+
+        const head = headWithRecessAndTopAndEyestockHoleResult.geometry;
+
+        return head;
+    }
+
     static getSphereGeometry(
         radius: number = 1,
         segmentWidth: number = 32,
         segmentHeight: number = 32,
-        center: boolean = true
+        center: boolean = true,
+        phiStart: number = 0,
+        phiLength: number = 2*Math.PI,
+        thetaStart: number = 0,
+        thetaLength: number = Math.PI
+
     ): THREE.SphereGeometry 
     {
         const geometry = new THREE.SphereGeometry(
             radius,   // radius
             segmentWidth,  // width segments
             segmentHeight,  // height segments
+            phiStart, // Horizontal starting angle
+            phiLength, // Horizontal sweep
+            thetaStart, // Vertical starting angle
+            thetaLength, // Vertical sweep
         );
 
         if (center) {
@@ -131,7 +314,11 @@ export class GeometryClass {
         return geometry;
     };
 
-    static getTubeGeometry(tubularSegments: number, radius: number, radialSegments: number, closed: boolean): THREE.TubeGeometry
+    static getTubeGeometry(
+        tubularSegments: number = 32, 
+        radius: number = 1, 
+        radialSegments: number = 64, 
+        closed: boolean = false): THREE.TubeGeometry
     {
 
         const curve = CurveClass.getCurveFunction("catmullromcurve3");

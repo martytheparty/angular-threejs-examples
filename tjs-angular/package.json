@@ -31,7 +31,8 @@
     "curve-class": "ng g class viz/classes/curve/curve-class",
     "shape-class": "ng g class viz/classes/shape/shape-class",
     "point-class": "ng g class viz/classes/point/point-class",
-    "two-point-class": "ng g class viz/classes/twopoint/two-point-class"
+    "two-point-class": "ng g class viz/classes/twopoint/two-point-class",
+    "geometry-panel-component": "ng g c viz/components/geometry-panel-component"
   },
   "private": true,
   "packageManager": "npm@10.8.2",
@@ -47,6 +48,7 @@
     "@types/three": "^0.184.1",
     "rxjs": "~7.8.0",
     "three": "^0.184.0",
+    "three-bvh-csg": "^0.0.19",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
