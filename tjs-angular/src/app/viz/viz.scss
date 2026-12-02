@@ -67,6 +67,24 @@ app-material-panel-component {
     background-color: antiquewhite;
 }
 
+app-material-panel-component {
+     position: absolute;
+     top: 225px;
+     left: 0;
+     width: 260px;
+     z-index: 1;
+    background-color: antiquewhite;
+}
+
+app-camera-panel-component {
+     position: absolute;
+     top: 540px;
+     left: 0;
+     width: 260px;
+     z-index: 1;
+    background-color: antiquewhite;
+}
+
 app-geometry-panel-component {
     position: absolute;
     top: 300px;

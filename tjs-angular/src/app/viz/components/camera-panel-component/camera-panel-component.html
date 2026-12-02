@@ -1,0 +1,39 @@
+<div>
+    <table>
+        <tr><th colspan="4">group/camera: {{controlsService.groupName()}} </th></tr>
+        <tr>
+            <th>&nbsp;</th>
+            <th>r/x</th>
+            <th>g/y</th>
+            <th>b/z</th>
+        </tr>
+        <tr>
+            <td><div>position</div></td>
+            <td>
+                <input 
+                    #xPosition 
+                    type="number" 
+                    (input)="setPosition(xPosition.value, 'x')"
+                    [value]="controlsService.cameraXPosition()"
+                >
+            </td>
+            <td>
+                <input 
+                    #yPosition 
+                    type="number" 
+                    (input)="setPosition(yPosition.value, 'y')"
+                    [value]="controlsService.cameraYPosition()"
+                >
+            </td>
+            <td>
+                <input 
+                    #zPosition
+                    type="number" 
+                    (input)="setPosition(zPosition.value, 'z')"
+                    [value]="controlsService.cameraZPosition()"
+                >
+            </td>
+        </tr>
+
+    </table>
+</div>

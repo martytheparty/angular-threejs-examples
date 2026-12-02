@@ -24,6 +24,7 @@ import { MeshPanelComponent } from './components/mesh-panel-component/mesh-panel
 import { MaterialPanelComponent } from './components/material-panel-component/material-panel-component';
 import { LightPanelComponent } from './components/light-panel-component/light-panel-component';
 import { GeometryPanelComponent } from './components/geometry-panel-component/geometry-panel-component';
+import { CameraPanelComponent } from './components/camera-panel-component/camera-panel-component';
 
 @Component({
   selector: 'app-viz',
@@ -42,7 +43,8 @@ import { GeometryPanelComponent } from './components/geometry-panel-component/ge
     MeshPanelComponent,
     MaterialPanelComponent,
     LightPanelComponent,
-    GeometryPanelComponent
+    GeometryPanelComponent,
+    CameraPanelComponent
   ],
   templateUrl: './viz.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -62,7 +64,8 @@ export class VizComponent implements AfterViewInit {
     'light',
     'mesh',
     'material',
-    'geometry'
+    'geometry',
+    'camera'
   ];
   hiddenPanels: string[] = [];
 

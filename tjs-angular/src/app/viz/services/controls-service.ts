@@ -60,6 +60,10 @@ export class ControlsService {
 
   groups: WritableSignal<ThreeGroup[]> = signal<ThreeGroup[]>([]);
 
+  cameraXPosition: WritableSignal<number> = signal<number>(0);
+  cameraYPosition: WritableSignal<number> = signal<number>(0);
+  cameraZPosition: WritableSignal<number> = signal<number>(5);
+
   reset(userData: GroupData): void {
     this.groupName.set(userData.name);
     this.selectedMeshSignal.set(userData.mesh);
@@ -104,6 +108,7 @@ export class ControlsService {
     this.animationRotationY.set(userData.animationRotationY);
     this.animationRotationZ.set(userData.animationRotationZ);
     this.selectWireframe.set(userData.wireframe);
+
   }
 
   setSelectedMesh(meshName: string): void {
@@ -232,6 +237,18 @@ export class ControlsService {
 
   setMaterial(material: MaterialType): void {
     this.selectedMaterialSignal.set(material);
+  }
+
+  setCameraXPosition(position: number): void {
+    this.cameraXPosition.set(position);
+  }
+
+  setCameraYPosition(position: number): void {
+    this.cameraYPosition.set(position);
+  }
+
+  setCameraZPosition(position: number): void {
+    this.cameraZPosition.set(position);
   }
 
 }

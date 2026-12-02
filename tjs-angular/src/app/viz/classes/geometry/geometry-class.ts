@@ -188,7 +188,7 @@ export class GeometryClass {
     }
 
     static getDalekGeometry(): THREE.BufferGeometry {
-        // Create a sphere geometry - which is basically the outer shell
+        // Create a sphere geometry
         const headGeometry = this.getSphereGeometry(
                                     50,
                                     128,

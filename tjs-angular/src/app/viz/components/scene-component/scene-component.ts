@@ -1,6 +1,5 @@
 import { 
   Component,
-  effect,
   inject,
   TemplateRef,
   viewChild

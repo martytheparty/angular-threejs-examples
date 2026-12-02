@@ -43,7 +43,9 @@ export class SceneService {
 
 
     constructor() {
-        this.camera.position.z = 5;
+        this.camera.position.x = this.controlsService.cameraXPosition();
+        this.camera.position.y = this.controlsService.cameraYPosition();
+        this.camera.position.z = this.controlsService.cameraZPosition();
         this.renderer.setSize(this.width, this.height);
         this.initializeAnimation();
         this.scene.add(this.ambientLight);
@@ -79,11 +81,14 @@ export class SceneService {
                 this.controlsService.metalness();
                 this.controlsService.selectedMaterialSignal();
                 this.controlsService.selectedGeometrySignal();
-
+                this.controlsService.cameraXPosition();
+                this.controlsService.cameraYPosition();
+                this.controlsService.cameraZPosition();
                 this.updateSelectedMesh();
                 this.updateSelectedMaterial();
             
                 this.updateSelectedGroup();
+                this.updateCamera();
 
                 this.ambientLight.intensity = this.controlsService.ambientLightIntensity();
                 const color: THREE.Color =  new THREE.Color(this.controlsService.ambientLightColor());
@@ -104,6 +109,12 @@ export class SceneService {
         this.scene.userData = sceneData;
     }
 
+    updateCamera(): void {
+        this.camera.position.x = this.controlsService.cameraXPosition();
+        this.camera.position.y = this.controlsService.cameraYPosition();
+        this.camera.position.z = this.controlsService.cameraZPosition();
+    }
+
     updateSelectedMaterial(): void {
         if (
             this.currentMaterial != this.controlsService.selectedMaterialSignal()
@@ -115,10 +126,8 @@ export class SceneService {
             if (group) {
                 const materialFunction = MaterialClass.getMaterialFunction(this.currentMaterial);
                 const material = materialFunction();
-
-                // I need to add a get geometry function... I think
-                //const geometryFunction = GeometryClass.ge
                 const mesh: THREE.Mesh = group.children[0] as THREE.Mesh;
+
                 mesh.material = material;
                 if (this.currentGeometry !== "") {
                     const geometry = GeometryClass.getGeometryFunction(this.currentGeometry);
@@ -170,7 +179,10 @@ export class SceneService {
                 wireframe: this.controlsService.selectWireframe(),
                 animationRotationX: this.controlsService.animationRotationX(),
                 animationRotationY: this.controlsService.animationRotationY(),
-                animationRotationZ: this.controlsService.animationRotationZ()
+                animationRotationZ: this.controlsService.animationRotationZ(),
+                cameraX: this.controlsService.cameraXPosition(),
+                cameray: this.controlsService.cameraYPosition(),
+                cameraZ: this.controlsService.cameraZPosition(),
             } 
             this.selectedGroup.group.userData = currentData;
         }
@@ -237,7 +249,10 @@ export class SceneService {
             wireframe: false,
             animationRotationX: 0,
             animationRotationY: 0,
-            animationRotationZ: 0
+            animationRotationZ: 0,
+            cameraX: 0,
+            cameray: 0,
+            cameraZ: 5,
         };
 
         group.userData = groupData;
@@ -277,7 +292,10 @@ export class SceneService {
             wireframe: false,
             animationRotationX: 0,
             animationRotationY: 0,
-            animationRotationZ: 0
+            animationRotationZ: 0,
+            cameraX: 0,
+            cameray: 0,
+            cameraZ: 5,
         };
 
         group.userData = groupData;
@@ -320,7 +338,10 @@ export class SceneService {
             wireframe: false,
             animationRotationX: 0,
             animationRotationY: 0,
-            animationRotationZ: 0
+            animationRotationZ: 0,
+            cameraX: 0,
+            cameray: 0,
+            cameraZ: 5,
         };
 
         group.userData = groupData;

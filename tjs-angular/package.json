@@ -32,7 +32,8 @@
     "shape-class": "ng g class viz/classes/shape/shape-class",
     "point-class": "ng g class viz/classes/point/point-class",
     "two-point-class": "ng g class viz/classes/twopoint/two-point-class",
-    "geometry-panel-component": "ng g c viz/components/geometry-panel-component"
+    "geometry-panel-component": "ng g c viz/components/geometry-panel-component",
+    "camera-panel-component": "ng g c viz/components/camera-panel-component"
   },
   "private": true,
   "packageManager": "npm@10.8.2",

@@ -34,6 +34,9 @@ export interface GroupData {
   material: MaterialType | '';
   mesh: MeshType | '';
   geometry: GeometryType | '';
+  cameraX: number;
+  cameray: number;
+  cameraZ: number;
 }
 
 export interface SceneData {
