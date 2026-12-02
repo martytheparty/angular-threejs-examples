@@ -10,16 +10,17 @@ import { VizAnimation } from '../classes/viz.animation.class';
 import { ControlsService } from './controls-service';
 import { GroupData, SceneData, ThreeGroup } from '../interfaces';
 import { ClockService } from './clock-service';
-import { MaterialClass } from '../classes/material/material-class';
+import { MaterialClass, MaterialType } from '../classes/material/material-class';
 import { ImportService } from './import-service';
-import { GeometryClass } from '../classes/geometry/geometry-class';
+import { GeometryClass, GeometryType } from '../classes/geometry/geometry-class';
 
 @Service()
 export class SceneService {
     animationCount = 0;
     selectedGroup: undefined | ThreeGroup;
     currentMesh: string = "";
-    currentMaterial: string = "";
+    currentMaterial: MaterialType | "" = "";
+    currentGeometry: GeometryType | "" = "";
     allGroups: ThreeGroup[] = [];
     controlsService: ControlsService = inject(ControlsService);
     clockService: ClockService = inject(ClockService);
@@ -30,7 +31,7 @@ export class SceneService {
 
     renderer = new THREE.WebGLRenderer({ antialias: true });
     scene: THREE.Scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(70, this.width / this.height, 0.01, 20);
+    camera = new THREE.PerspectiveCamera(70, this.width / this.height, 0.01, 1000);
 
     lightClass: LightClass = new LightClass();
     meshClass: MeshClass = new MeshClass();
@@ -42,12 +43,11 @@ export class SceneService {
 
 
     constructor() {
-        this.camera.position.z = 5;
+        this.camera.position.x = this.controlsService.cameraXPosition();
+        this.camera.position.y = this.controlsService.cameraYPosition();
+        this.camera.position.z = this.controlsService.cameraZPosition();
         this.renderer.setSize(this.width, this.height);
-
         this.initializeAnimation();
-
-
         this.scene.add(this.ambientLight);
 
         effect(
@@ -80,10 +80,15 @@ export class SceneService {
                 this.controlsService.roughness();
                 this.controlsService.metalness();
                 this.controlsService.selectedMaterialSignal();
+                this.controlsService.selectedGeometrySignal();
+                this.controlsService.cameraXPosition();
+                this.controlsService.cameraYPosition();
+                this.controlsService.cameraZPosition();
                 this.updateSelectedMesh();
                 this.updateSelectedMaterial();
             
                 this.updateSelectedGroup();
+                this.updateCamera();
 
                 this.ambientLight.intensity = this.controlsService.ambientLightIntensity();
                 const color: THREE.Color =  new THREE.Color(this.controlsService.ambientLightColor());
@@ -104,34 +109,46 @@ export class SceneService {
         this.scene.userData = sceneData;
     }
 
+    updateCamera(): void {
+        this.camera.position.x = this.controlsService.cameraXPosition();
+        this.camera.position.y = this.controlsService.cameraYPosition();
+        this.camera.position.z = this.controlsService.cameraZPosition();
+    }
+
     updateSelectedMaterial(): void {
-        console.log("Update the current material", this.currentMaterial, this.controlsService.selectedMaterialSignal());
-        if (this.currentMaterial != this.controlsService.selectedMaterialSignal()) {
+        if (
+            this.currentMaterial != this.controlsService.selectedMaterialSignal()
+            || this.currentGeometry != this.controlsService.selectedGeometrySignal()
+        ) {
             this.currentMaterial = this.controlsService.selectedMaterialSignal();
+            this.currentGeometry = this.controlsService.selectedGeometrySignal();
             const group = this.selectedGroup?.group;
             if (group) {
                 const materialFunction = MaterialClass.getMaterialFunction(this.currentMaterial);
                 const material = materialFunction();
                 const mesh: THREE.Mesh = group.children[0] as THREE.Mesh;
+
                 mesh.material = material;
-            }
+                if (this.currentGeometry !== "") {
+                    const geometry = GeometryClass.getGeometryFunction(this.currentGeometry);
+                    mesh.geometry = geometry();
+                }
+             }
         }
     }
 
     updateSelectedMesh(): void {
-        console.log("Update the current mesh ", this.currentMesh);
         if (this.currentMesh !== this.controlsService.selectedMeshSignal()) {
             this.currentMesh = this.controlsService.selectedMeshSignal();
             const group = this.selectedGroup?.group;
 
-            if (group) {
+            if (group && this.currentMesh) {
                 const meshFunction = this.meshClass.getMeshFunction(this.currentMesh);
                 const mesh = meshFunction();
                 group.remove(group.children[0]);
                 group.add(mesh);
             }
         }
-
     }
 
     updateSelectedGroup(): void {
@@ -139,6 +156,9 @@ export class SceneService {
             let name = this.selectedGroup.group.userData['name'] ;
             const currentData: GroupData = {
                 name,
+                mesh: this.controlsService.selectedMeshSignal(),
+                geometry: this.controlsService.selectedGeometrySignal(),
+                material: this.controlsService.selectedMaterialSignal(),
                 rotateX: this.controlsService.x(),
                 rotateY: this.controlsService.y(),
                 rotateZ: this.controlsService.z(),
@@ -159,7 +179,10 @@ export class SceneService {
                 wireframe: this.controlsService.selectWireframe(),
                 animationRotationX: this.controlsService.animationRotationX(),
                 animationRotationY: this.controlsService.animationRotationY(),
-                animationRotationZ: this.controlsService.animationRotationZ()
+                animationRotationZ: this.controlsService.animationRotationZ(),
+                cameraX: this.controlsService.cameraXPosition(),
+                cameray: this.controlsService.cameraYPosition(),
+                cameraZ: this.controlsService.cameraZPosition(),
             } 
             this.selectedGroup.group.userData = currentData;
         }
@@ -203,6 +226,9 @@ export class SceneService {
         const star = this.meshClass.getStarMesh();
         const groupData: GroupData = {
             name,
+            mesh: "star",
+            material: 'phong',
+            geometry: '',
             rotateX: 0,
             rotateY: 0,
             rotateZ: 0,
@@ -223,7 +249,10 @@ export class SceneService {
             wireframe: false,
             animationRotationX: 0,
             animationRotationY: 0,
-            animationRotationZ: 0
+            animationRotationZ: 0,
+            cameraX: 0,
+            cameray: 0,
+            cameraZ: 5,
         };
 
         group.userData = groupData;
@@ -240,6 +269,9 @@ export class SceneService {
         //const star = this.meshClass.getStarMesh();
         const groupData: GroupData = {
             name,
+            mesh: "star",
+            material: 'phong',
+            geometry: '',
             rotateX: 0,
             rotateY: 0,
             rotateZ: 0,
@@ -260,7 +292,10 @@ export class SceneService {
             wireframe: false,
             animationRotationX: 0,
             animationRotationY: 0,
-            animationRotationZ: 0
+            animationRotationZ: 0,
+            cameraX: 0,
+            cameray: 0,
+            cameraZ: 5,
         };
 
         group.userData = groupData;
@@ -280,6 +315,9 @@ export class SceneService {
         const group = new THREE.Group();
         const groupData: GroupData = {
             name,
+            mesh: "star",
+            material: 'phong',
+            geometry: "",
             rotateX: 0,
             rotateY: 0,
             rotateZ: 0,
@@ -300,7 +338,10 @@ export class SceneService {
             wireframe: false,
             animationRotationX: 0,
             animationRotationY: 0,
-            animationRotationZ: 0
+            animationRotationZ: 0,
+            cameraX: 0,
+            cameray: 0,
+            cameraZ: 5,
         };
 
         group.userData = groupData;
@@ -348,11 +389,6 @@ export class SceneService {
                             if (mesh.type === 'Mesh') {
                                 this.handleMesh(mesh, currentGroup);
                             }
-
-
-
-
-
                             animation.animate(time);
                         } 
                 }

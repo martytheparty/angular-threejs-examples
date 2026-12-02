@@ -1,0 +1,23 @@
+<div>
+    <table>
+        <tr><th colspan="4">group/geometry: {{controlsService.groupName()}} </th></tr>
+        <tr>
+            <th>&nbsp;</th>
+            <th>r/x</th>
+            <th>g/y</th>
+            <th>b/z</th>
+        </tr>
+        <tr>
+            <td colspan="4">
+                <label>Choose a geometry: </label>
+                <select (change)="selectGeometry($event)">
+                    <option></option>
+                    @for(geometryOption of GeometryClass.getList(); track geometryOption) {
+                        <option [selected]="geometryOption === controlsService.selectedGeometrySignal()" value="{{geometryOption}}">{{geometryOption}}</option>
+                    }
+                </select>
+            </td>
+        </tr>
+
+    </table>
+</div>

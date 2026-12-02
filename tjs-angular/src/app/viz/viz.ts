@@ -23,6 +23,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MeshPanelComponent } from './components/mesh-panel-component/mesh-panel-component';
 import { MaterialPanelComponent } from './components/material-panel-component/material-panel-component';
 import { LightPanelComponent } from './components/light-panel-component/light-panel-component';
+import { GeometryPanelComponent } from './components/geometry-panel-component/geometry-panel-component';
+import { CameraPanelComponent } from './components/camera-panel-component/camera-panel-component';
 
 @Component({
   selector: 'app-viz',
@@ -40,7 +42,9 @@ import { LightPanelComponent } from './components/light-panel-component/light-pa
     MatCheckboxModule,
     MeshPanelComponent,
     MaterialPanelComponent,
-    LightPanelComponent
+    LightPanelComponent,
+    GeometryPanelComponent,
+    CameraPanelComponent
   ],
   templateUrl: './viz.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -59,7 +63,9 @@ export class VizComponent implements AfterViewInit {
     'clock',
     'light',
     'mesh',
-    'material'
+    'material',
+    'geometry',
+    'camera'
   ];
   hiddenPanels: string[] = [];
 

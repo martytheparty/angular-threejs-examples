@@ -1,6 +1,5 @@
 import { 
   Component,
-  effect,
   inject,
   TemplateRef,
   viewChild
@@ -63,7 +62,6 @@ export class SceneComponent {
   }
 
   getColor(color: 'red' | 'green' | 'blue', value: string): number {
-    console.log("value", value);
     let colorValue = 100;
     if (color === 'red') {
       const redColor = value.substring(1,3);
