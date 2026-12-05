@@ -64,6 +64,11 @@ export class ControlsService {
   cameraYPosition: WritableSignal<number> = signal<number>(0);
   cameraZPosition: WritableSignal<number> = signal<number>(5);
 
+  cameraLaXPosition: WritableSignal<number> = signal<number>(0);
+  cameraLaYPosition: WritableSignal<number> = signal<number>(0);
+  cameraLaZPosition: WritableSignal<number> = signal<number>(0);
+
+
   reset(userData: GroupData): void {
     this.groupName.set(userData.name);
     this.selectedMeshSignal.set(userData.mesh);
@@ -108,7 +113,12 @@ export class ControlsService {
     this.animationRotationY.set(userData.animationRotationY);
     this.animationRotationZ.set(userData.animationRotationZ);
     this.selectWireframe.set(userData.wireframe);
-
+    this.setCameraXPosition(userData.cameraX);
+    this.setCameraYPosition(userData.cameraY);
+    this.setCameraZPosition(userData.cameraZ);
+    this.setCameraLaXPosition(userData.cameraLaX);
+    this.setCameraLaYPosition(userData.cameraLaY);
+    this.setCameraLaZPosition(userData.cameraLaZ);
   }
 
   setSelectedMesh(meshName: string): void {
@@ -249,6 +259,18 @@ export class ControlsService {
 
   setCameraZPosition(position: number): void {
     this.cameraZPosition.set(position);
+  }
+
+  setCameraLaXPosition(position: number): void {
+    this.cameraLaXPosition.set(position);
+  }
+
+  setCameraLaYPosition(position: number): void {
+    this.cameraLaYPosition.set(position);
+  }
+
+  setCameraLaZPosition(position: number): void {
+    this.cameraLaZPosition.set(position);
   }
 
 }

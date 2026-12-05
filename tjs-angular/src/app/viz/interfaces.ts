@@ -35,8 +35,11 @@ export interface GroupData {
   mesh: MeshType | '';
   geometry: GeometryType | '';
   cameraX: number;
-  cameray: number;
+  cameraY: number;
   cameraZ: number;
+  cameraLaX: number;
+  cameraLaY: number;
+  cameraLaZ: number;
 }
 
 export interface SceneData {
