@@ -46,6 +46,9 @@ export class SceneService {
         this.camera.position.x = this.controlsService.cameraXPosition();
         this.camera.position.y = this.controlsService.cameraYPosition();
         this.camera.position.z = this.controlsService.cameraZPosition();
+
+        this.updateLookup();
+
         this.renderer.setSize(this.width, this.height);
         this.initializeAnimation();
         this.scene.add(this.ambientLight);
@@ -113,6 +116,7 @@ export class SceneService {
         this.camera.position.x = this.controlsService.cameraXPosition();
         this.camera.position.y = this.controlsService.cameraYPosition();
         this.camera.position.z = this.controlsService.cameraZPosition();
+        this.updateLookup();
     }
 
     updateSelectedMaterial(): void {
@@ -181,8 +185,11 @@ export class SceneService {
                 animationRotationY: this.controlsService.animationRotationY(),
                 animationRotationZ: this.controlsService.animationRotationZ(),
                 cameraX: this.controlsService.cameraXPosition(),
-                cameray: this.controlsService.cameraYPosition(),
+                cameraY: this.controlsService.cameraYPosition(),
                 cameraZ: this.controlsService.cameraZPosition(),
+                cameraLaX: this.controlsService.cameraLaXPosition(),
+                cameraLaY: this.controlsService.cameraLaYPosition(),
+                cameraLaZ: this.controlsService.cameraLaZPosition(),
             } 
             this.selectedGroup.group.userData = currentData;
         }
@@ -251,8 +258,11 @@ export class SceneService {
             animationRotationY: 0,
             animationRotationZ: 0,
             cameraX: 0,
-            cameray: 0,
+            cameraY: 0,
             cameraZ: 5,
+            cameraLaX: 0,
+            cameraLaY: 0,
+            cameraLaZ: 0,
         };
 
         group.userData = groupData;
@@ -294,8 +304,11 @@ export class SceneService {
             animationRotationY: 0,
             animationRotationZ: 0,
             cameraX: 0,
-            cameray: 0,
+            cameraY: 0,
             cameraZ: 5,
+            cameraLaX: 0,
+            cameraLaY: 0,
+            cameraLaZ: 0,
         };
 
         group.userData = groupData;
@@ -340,8 +353,11 @@ export class SceneService {
             animationRotationY: 0,
             animationRotationZ: 0,
             cameraX: 0,
-            cameray: 0,
+            cameraY: 0,
             cameraZ: 5,
+            cameraLaX: 0,
+            cameraLaY: 0,
+            cameraLaZ: 5,
         };
 
         group.userData = groupData;
@@ -355,6 +371,7 @@ export class SceneService {
 
     addImportedGroup(group: THREE.Group): THREE.Group {
         this.scene.add(group);
+        console.log(group);
 
         group.traverse((object) => {
             if (object instanceof THREE.Mesh) {
@@ -469,7 +486,31 @@ export class SceneService {
 
         const threeGroups: ThreeGroup[] = groups.map( (group: THREE.Group) => {return {name: group.userData['name'], group}; })
 
+        if (threeGroups[0].group?.userData['cameraLaX']) {
+            this.controlsService.setCameraLaXPosition(threeGroups[0].group?.userData['cameraLaX']);
+        }
+
+        if (threeGroups[0].group?.userData['cameraLaY']) {
+            this.controlsService.setCameraLaYPosition(threeGroups[0].group?.userData['cameraLaY']);
+        }
+
+        if (threeGroups[0].group?.userData['cameraLaZ']) {
+            this.controlsService.setCameraLaZPosition(threeGroups[0].group?.userData['cameraLaZ']);
+        }
+
         this.allGroups = threeGroups;
+    }
+
+    updateLookup(): void {
+        // Three.js cameras do not persist their lookAt target when serializing a scene.
+        // Maintain the target coordinates separately and restore the camera direction after importing.
+        const lookAtVector = new THREE.Vector3(
+                                    this.controlsService.cameraLaXPosition(),
+                                    this.controlsService.cameraLaYPosition(),
+                                    this.controlsService.cameraLaZPosition(),
+                                );
+
+        this.camera.lookAt(lookAtVector);
     }
 
 }

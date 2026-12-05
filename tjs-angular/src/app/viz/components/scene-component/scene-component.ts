@@ -82,13 +82,7 @@ export class SceneComponent {
     const loader = new THREE.ObjectLoader();
     const scene = loader.parse(JSON.parse(json)) as THREE.Scene;
     this.sceneService.importScene(scene);
-    this.updateSceneData(scene);
     this.dialog.closeAll();
-
-  }
-
-  updateSceneData(scene: THREE.Scene) {
-    console.log("SCENE DATA", scene);
 
   }
 

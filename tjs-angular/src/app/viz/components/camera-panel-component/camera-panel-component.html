@@ -35,5 +35,33 @@
             </td>
         </tr>
 
+        <tr>
+            <td><div>LookAt position</div></td>
+            <td>
+                <input 
+                    #xLaPosition 
+                    type="number" 
+                    (input)="setLaPosition(xLaPosition.value, 'x')"
+                    [value]="controlsService.cameraLaXPosition()"
+                >
+            </td>
+            <td>
+                <input 
+                    #yLaPosition 
+                    type="number" 
+                    (input)="setLaPosition(yLaPosition.value, 'y')"
+                    [value]="controlsService.cameraLaYPosition()"
+                >
+            </td>
+            <td>
+                <input 
+                    #zLaPosition
+                    type="number" 
+                    (input)="setLaPosition(zLaPosition.value, 'z')"
+                    [value]="controlsService.cameraLaZPosition()"
+                >
+            </td>
+        </tr>
+
     </table>
 </div>
