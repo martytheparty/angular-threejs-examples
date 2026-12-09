@@ -19,4 +19,25 @@ export class AnimationComponent {
       this.controlsService.setAnimationZ(parseFloat(value));
     }
   }
+
+  setAnimationFocalPoint(value: string, type: 'x'|'y'|'z'): void {
+    if(type === 'x') {
+      this.controlsService.setAnimationXFocalPoint(parseFloat(value));
+    } else if(type === 'y') {
+      this.controlsService.setAnimationYFocalPoint(parseFloat(value));
+    } else if(type === 'z') {
+      this.controlsService.setAnimationZFocalPoint(parseFloat(value));
+    }
+  }
+
+  setAnimationRadius(value: string, type: 'x'|'y'|'z'): void {
+    if(type === 'x') {
+      this.controlsService.setAnimationXRadius(parseFloat(value));
+    } else if(type === 'y') {
+      this.controlsService.setAnimationYRadius(parseFloat(value));
+    } else if(type === 'z') {
+      this.controlsService.setAnimationZRadius(parseFloat(value));
+    }
+  }
+
 }

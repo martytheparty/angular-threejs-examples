@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { ClockService } from '../services/clock-service';
+import { GroupData } from '../interfaces';
 
 export class VizAnimation {
 
@@ -50,9 +51,56 @@ export class VizAnimation {
         this.group.rotation.y = this.getRotationRadians(currentTime, currentPeriod, this.rotationYSpeed);
         this.group.rotation.z = this.getRotationRadians(currentTime, currentPeriod, this.rotationZSpeed);
 
-        this.group.position.x = this.group.userData['positionX'];
-        this.group.position.y = this.group.userData['positionY'];
-        this.group.position.z = this.group.userData['positionZ'];
+
+
+        // first see if the user has assigned a circular orbit to the group
+
+        if(
+            this.group.userData['animationOrbitXPosition'] != 0 ||
+            this.group.userData['animationOrbitYPosition'] != 0 ||
+            this.group.userData['animationOrbitZPosition'] != 0 ||
+            this.group.userData['animationOrbitXRadius'] != 0 ||
+            this.group.userData['animationOrbitYRadius'] != 0 ||
+            this.group.userData['animationOrbitZRadius'] != 0 
+        ) {
+            const userData: GroupData = this.group.userData as GroupData;
+            const position = this.findPositionForOrbit(currentTime, currentPeriod, userData);
+
+            this.group.position.x = position.x;
+            this.group.position.y = position.y;
+            this.group.position.z = position.z;
+
+        } else { // prioritize orbit over position
+            this.group.position.x = this.group.userData['positionX'];
+            this.group.position.y = this.group.userData['positionY'];
+            this.group.position.z = this.group.userData['positionZ'];
+        }
+
+
+    }
+
+    findPositionForOrbit(
+        currentTime: number, // number from 0 to currentPerious
+        currentPeriod: number, // total time for reset
+        userData: GroupData
+    ):  THREE.Vector3 {
+        const xRadius = userData.animationOrbitXRadius;
+        const yRadius = userData.animationOrbitYRadius;
+        const zRadius = userData.animationOrbitZRadius;
+
+        const xPosition = userData.animationOrbitXPosition;
+        const yPosition = userData.animationOrbitYPosition;
+        const zPosition = userData.animationOrbitZPosition;
+
+        
+
+        const radians = this.getRotationRadians(currentTime, currentPeriod, 1);
+        const position = new THREE.Vector3(
+            xPosition + xRadius * Math.cos(radians),
+            yPosition + yRadius * Math.sin(radians),
+            zPosition + zRadius * Math.sin(radians)
+        );
+        return position;
     }
 
     setRotationXSpeed(rotationXSpeed: number): void {
@@ -66,18 +114,6 @@ export class VizAnimation {
     setRotationZSpeed(rotationZSpeed: number): void {
         this.rotationZSpeed = rotationZSpeed;
     }
-
-    // setXPosition(positionX: number): void {
-    //     this.positionX = positionX;
-    // }
-
-    // setYPosition(positionY: number): void {
-    //     this.positionY = positionY;
-    // }
-
-    // setZPosition(positionZ: number): void {
-    //     this.positionZ = positionZ;
-    // }
 
     getRotationRadians(
         time: number,
@@ -94,7 +130,4 @@ export class VizAnimation {
     degreesToRadians(degrees: number): number {
         return degrees * Math.PI / 180;
     }
-
-
-
 }

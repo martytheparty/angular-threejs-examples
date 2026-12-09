@@ -34,6 +34,59 @@
                 >
             </td>
         </tr>
-
+        <tr>
+            <td>orbit position</td>
+            <td>
+                <input 
+                    #xOrbitPosition 
+                    type="number" 
+                    (input)="setAnimationFocalPoint(xOrbitPosition.value, 'x')"
+                    [value]="controlsService.animationXFocalPoint()"
+                >
+            </td>
+            <td>
+                <input 
+                    #yOrbitPosition 
+                    type="number" 
+                    (input)="setAnimationFocalPoint(yOrbitPosition.value, 'y')"
+                    [value]="controlsService.animationYFocalPoint()"
+                >
+            </td>
+            <td>
+                <input 
+                    #zOrbitPosition 
+                    type="number" 
+                    (input)="setAnimationFocalPoint(zOrbitPosition.value, 'z')"
+                    [value]="controlsService.animationZFocalPoint()"
+                >
+            </td>
+        </tr>
+        <tr>
+            <td>axis orbit radius</td>
+            <td>
+                <input 
+                    #xOrbitRadius 
+                    type="number" 
+                    (input)="setAnimationRadius(xOrbitRadius.value, 'x')"
+                    [value]="controlsService.animationZFocalPoint()"
+                >
+            </td>
+            <td>
+                <input 
+                    #yOrbitRadius 
+                    type="number" 
+                    (input)="setAnimationRadius(yOrbitRadius.value, 'y')"
+                    [value]="controlsService.animationYRadius()"
+                >
+            </td>
+            <td>
+                <input 
+                    #zOrbitRadius 
+                    type="number" 
+                    (input)="setAnimationRadius(zOrbitRadius.value, 'z')"
+                    [value]="controlsService.animationZRadius()"
+                >
+            </td>
+        </tr>
     </table>
 </div>
