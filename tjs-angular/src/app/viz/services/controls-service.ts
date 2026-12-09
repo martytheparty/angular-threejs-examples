@@ -68,6 +68,12 @@ export class ControlsService {
   cameraLaYPosition: WritableSignal<number> = signal<number>(0);
   cameraLaZPosition: WritableSignal<number> = signal<number>(0);
 
+  animationXFocalPoint: WritableSignal<number> = signal<number>(0);
+  animationYFocalPoint: WritableSignal<number> = signal<number>(0);
+  animationZFocalPoint: WritableSignal<number> = signal<number>(0);
+  animationXRadius: WritableSignal<number> = signal<number>(0);
+  animationYRadius: WritableSignal<number> = signal<number>(0);
+  animationZRadius: WritableSignal<number> = signal<number>(0);
 
   reset(userData: GroupData): void {
     this.groupName.set(userData.name);
@@ -271,6 +277,37 @@ export class ControlsService {
 
   setCameraLaZPosition(position: number): void {
     this.cameraLaZPosition.set(position);
+  }
+
+  // animationXFocalPoint: WritableSignal<number> = signal<number>(0);
+  // animationYFocalPoint: WritableSignal<number> = signal<number>(0);
+  // animationZFocalPoint: WritableSignal<number> = signal<number>(0);
+  // animationXRadius: WritableSignal<number> = signal<number>(0);
+  // animationYRadius: WritableSignal<number> = signal<number>(0);
+  // animationZRadius: WritableSignal<number> = signal<number>(0);
+
+  setAnimationXFocalPoint(position: number): void  {
+    this.animationXFocalPoint.set(position);
+  }
+
+  setAnimationYFocalPoint(position: number): void  {
+    this.animationYFocalPoint.set(position);
+  }
+
+  setAnimationZFocalPoint(position: number): void  {
+    this.animationZFocalPoint.set(position);
+  }
+
+  setAnimationXRadius(position: number): void  {
+    this.animationXRadius.set(position);
+  }
+
+  setAnimationYRadius(position: number): void  {
+    this.animationYRadius.set(position);
+  }
+  
+  setAnimationZRadius(position: number): void  {
+    this.animationZRadius.set(position);
   }
 
 }

@@ -27,6 +27,12 @@ export interface GroupData {
   animationRotationX: number;
   animationRotationY: number;
   animationRotationZ: number;
+  animationOrbitXPosition: number;
+  animationOrbitYPosition: number;
+  animationOrbitZPosition: number;
+  animationOrbitXRadius: number;
+  animationOrbitYRadius: number;
+  animationOrbitZRadius: number;
   roughness: number;
   metalness: number;
   clearcoat: number;

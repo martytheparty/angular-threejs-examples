@@ -1,0 +1,470 @@
+{
+  "metadata": {
+    "version": 4.7,
+    "type": "Object",
+    "generator": "Object3D.toJSON"
+  },
+  "geometries": [
+    {
+      "uuid": "97eca517-c6a9-43b1-8274-08ed29910680",
+      "type": "SphereGeometry",
+      "radius": 3,
+      "widthSegments": 32,
+      "heightSegments": 32,
+      "phiStart": 0,
+      "phiLength": 6.283185307179586,
+      "thetaStart": 0,
+      "thetaLength": 3.141592653589793
+    },
+    {
+      "uuid": "ecde6c31-b236-4526-8b0f-656b484ca09d",
+      "type": "SphereGeometry",
+      "radius": 0.3,
+      "widthSegments": 32,
+      "heightSegments": 32,
+      "phiStart": 0,
+      "phiLength": 6.283185307179586,
+      "thetaStart": 0,
+      "thetaLength": 3.141592653589793
+    },
+    {
+      "uuid": "789d7d92-d175-4824-9495-c6cf2f5d64a2",
+      "type": "SphereGeometry",
+      "radius": 1,
+      "widthSegments": 32,
+      "heightSegments": 32,
+      "phiStart": 0,
+      "phiLength": 6.283185307179586,
+      "thetaStart": 0,
+      "thetaLength": 3.141592653589793
+    }
+  ],
+  "materials": [
+    {
+      "uuid": "76f6dedb-7dbc-460e-8b2e-98593e6a5a07",
+      "type": "MeshBasicMaterial",
+      "color": 16776960,
+      "clearcoat": 0,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "reflectivity": 1,
+      "refractionRatio": 0.98,
+      "side": 2,
+      "blendColor": 0
+    },
+    {
+      "uuid": "f4f5fbcd-08f5-4e86-a99a-39f00eaae0e4",
+      "type": "MeshBasicMaterial",
+      "color": 16777215,
+      "clearcoat": 0,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "reflectivity": 1,
+      "refractionRatio": 0.98,
+      "side": 2,
+      "blendColor": 0
+    },
+    {
+      "uuid": "39ca8ff0-c2bd-4c4f-84d6-3c842efea453",
+      "type": "MeshPhongMaterial",
+      "color": 65280,
+      "emissive": 65280,
+      "specular": 1118481,
+      "shininess": 30,
+      "clearcoat": 0,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "envMapIntensity": 1,
+      "reflectivity": 1,
+      "refractionRatio": 0.98,
+      "side": 2,
+      "blendColor": 0
+    }
+  ],
+  "object": {
+    "uuid": "a3688f0d-7c8a-4935-82ab-437935495408",
+    "type": "Scene",
+    "userData": {
+      "name": "Simple ThreeJS Scene",
+      "backgroundColor": "#000000"
+    },
+    "layers": 1,
+    "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "background": 0,
+    "children": [
+      {
+        "uuid": "f825fb66-1c86-470f-b651-c1a859ee85e7",
+        "type": "AmbientLight",
+        "layers": 1,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "color": 16777215,
+        "intensity": 1
+      },
+      {
+        "uuid": "4714de32-95ae-4118-9060-c5011e3fe59a",
+        "type": "Group",
+        "userData": {
+          "name": "sun",
+          "mesh": "",
+          "geometry": "sphere",
+          "material": "basic",
+          "rotateX": 0,
+          "rotateY": 0,
+          "rotateZ": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "positionX": 0,
+          "positionY": 0,
+          "positionZ": -8,
+          "isAnimated": true,
+          "color": "#ffff00",
+          "eColor": "#000000",
+          "eIntensity": 0,
+          "roughness": 0,
+          "metalness": 0,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0,
+          "wireframe": false,
+          "animationRotationX": 0,
+          "animationRotationY": 0,
+          "animationRotationZ": 0,
+          "animationOrbitXPosition": 0,
+          "animationOrbitYPosition": 0,
+          "animationOrbitZPosition": 0,
+          "animationOrbitXRadius": 0,
+          "animationOrbitYRadius": 0,
+          "animationOrbitZRadius": 0,
+          "cameraX": 0,
+          "cameraY": 15,
+          "cameraZ": 0,
+          "cameraLaX": 0,
+          "cameraLaY": 0,
+          "cameraLaZ": 0
+        },
+        "layers": 1,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          -8,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "children": [
+          {
+            "uuid": "69fa588d-c189-499e-baf4-3156f6e4caa2",
+            "type": "Mesh",
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "97eca517-c6a9-43b1-8274-08ed29910680",
+            "material": "76f6dedb-7dbc-460e-8b2e-98593e6a5a07"
+          }
+        ]
+      },
+      {
+        "uuid": "3b48d899-a362-4986-ad95-0cca230b2816",
+        "type": "Group",
+        "userData": {
+          "name": "moon",
+          "mesh": "sphere",
+          "geometry": "",
+          "material": "basic",
+          "rotateX": 0,
+          "rotateY": 0,
+          "rotateZ": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "positionX": 0,
+          "positionY": 0,
+          "positionZ": -3,
+          "isAnimated": true,
+          "color": "#ffffff",
+          "eColor": "#00ff00",
+          "eIntensity": 1,
+          "roughness": 0,
+          "metalness": 0,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0,
+          "wireframe": false,
+          "animationRotationX": 0,
+          "animationRotationY": 0,
+          "animationRotationZ": 0,
+          "animationOrbitXPosition": 0,
+          "animationOrbitYPosition": 0,
+          "animationOrbitZPosition": 0,
+          "animationOrbitXRadius": 3,
+          "animationOrbitYRadius": 0,
+          "animationOrbitZRadius": -3,
+          "cameraX": 0,
+          "cameraY": 1.2,
+          "cameraZ": 6,
+          "cameraLaX": 0,
+          "cameraLaY": 0,
+          "cameraLaZ": 0
+        },
+        "layers": 1,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -0.7094969910711753,
+          0,
+          2.9148951987440217,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "children": [
+          {
+            "uuid": "110dc871-3cd5-476a-aca2-0c83e5f7587e",
+            "type": "Mesh",
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "ecde6c31-b236-4526-8b0f-656b484ca09d",
+            "material": "f4f5fbcd-08f5-4e86-a99a-39f00eaae0e4"
+          }
+        ]
+      },
+      {
+        "uuid": "9465327d-1257-48a4-b0aa-955c548f5632",
+        "type": "Group",
+        "userData": {
+          "name": "earth",
+          "mesh": "sphere",
+          "geometry": "",
+          "material": "phong",
+          "rotateX": 0,
+          "rotateY": 0,
+          "rotateZ": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "positionX": 0,
+          "positionY": 0,
+          "positionZ": 0,
+          "isAnimated": true,
+          "color": "#00ff00",
+          "eColor": "#00ff00",
+          "eIntensity": 1,
+          "roughness": 0,
+          "metalness": 0,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0,
+          "wireframe": false,
+          "animationRotationX": 0,
+          "animationRotationY": 0,
+          "animationRotationZ": 0,
+          "animationOrbitXPosition": 0,
+          "animationOrbitYPosition": 0,
+          "animationOrbitZPosition": 0,
+          "animationOrbitXRadius": 0,
+          "animationOrbitYRadius": 0,
+          "animationOrbitZRadius": 0,
+          "cameraX": 0,
+          "cameraY": 15,
+          "cameraZ": 0,
+          "cameraLaX": 0,
+          "cameraLaY": 0,
+          "cameraLaZ": 0
+        },
+        "layers": 1,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "children": [
+          {
+            "uuid": "847e8fe2-a348-45ec-8af1-9cc4f603cab2",
+            "type": "Mesh",
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "789d7d92-d175-4824-9495-c6cf2f5d64a2",
+            "material": "39ca8ff0-c2bd-4c4f-84d6-3c842efea453"
+          }
+        ]
+      }
+    ],
+    "backgroundRotation": [
+      0,
+      0,
+      0,
+      "XYZ"
+    ],
+    "environmentRotation": [
+      0,
+      0,
+      0,
+      "XYZ"
+    ]
+  }
+}
