@@ -8,7 +8,7 @@ import { MeshClass } from '../classes/mesh/mesh';
 import { LightClass } from '../classes/light/light-class';
 import { VizAnimation } from '../classes/viz.animation.class';
 import { ControlsService } from './controls-service';
-import { GroupData, SceneData, ThreeGroup } from '../interfaces';
+import { CameraData, GroupData, SceneData, ThreeGroup } from '../interfaces';
 import { ClockService } from './clock-service';
 import { MaterialClass, MaterialType } from '../classes/material/material-class';
 import { ImportService } from './import-service';
@@ -43,11 +43,8 @@ export class SceneService {
 
 
     constructor() {
-        this.camera.position.x = this.controlsService.cameraXPosition();
-        this.camera.position.y = this.controlsService.cameraYPosition();
-        this.camera.position.z = this.controlsService.cameraZPosition();
-
-        this.updateLookup();
+        const camera: CameraData = this.getCurrentCamera();
+        this.updateLookup(camera);
 
         this.renderer.setSize(this.width, this.height);
         this.initializeAnimation();
@@ -87,6 +84,8 @@ export class SceneService {
                 this.controlsService.cameraXPosition();
                 this.controlsService.cameraYPosition();
                 this.controlsService.cameraZPosition();
+                this.controlsService.cameraSelectedIndex();
+
                 this.updateSelectedMesh();
                 this.updateSelectedMaterial();
             
@@ -106,17 +105,29 @@ export class SceneService {
     setSceneData(): void {
         const sceneData: SceneData = {
             name: "Simple ThreeJS Scene",
-            backgroundColor: this.controlsService.sceneColor()
+            backgroundColor: this.controlsService.sceneColor(),
+            cameras: this.controlsService.cameras(),
+            selectedCamera: this.controlsService.cameraSelectedIndex(),
         }
 
         this.scene.userData = sceneData;
     }
 
     updateCamera(): void {
-        this.camera.position.x = this.controlsService.cameraXPosition();
-        this.camera.position.y = this.controlsService.cameraYPosition();
-        this.camera.position.z = this.controlsService.cameraZPosition();
-        this.updateLookup();
+        const camera: CameraData = this.getCurrentCamera();
+        if (camera) {
+            this.camera.position.x = camera.cameraX;
+            this.camera.position.y = camera.cameraY;
+            this.camera.position.z = camera.cameraZ;
+            this.updateLookup(camera);
+        }
+    }
+
+    getCurrentCamera(): CameraData {
+        const selectedCameraIndex = this.controlsService.cameraSelectedIndex();
+        const cameras: CameraData[] = this.controlsService.cameras();
+        const camera: CameraData = cameras[selectedCameraIndex];
+        return camera;
     }
 
     updateSelectedMaterial(): void {
@@ -503,11 +514,26 @@ export class SceneService {
 
     importScene(scene: THREE.Scene): void {
         this.scene = scene;
+        console.log("scene", this.scene);
+        
+        if (this.scene.userData['selectedCamera']) {
+            this.controlsService.setCameras(this.scene.userData['cameras']);
+            this.controlsService.setSelectedCamera(this.scene.userData['selectedCamera']);
+            this.controlsService.setSelectedCamera(this.scene.userData['selectedCamera']);
+        } else {
+            this.controlsService.setCameras(this.scene.userData['cameras']);
+        }
+
         this.controlsService.setSceneColor(scene.userData['backgroundColor']);
         // The form needs to be set to the correct background color.
         const groups: THREE.Group[] 
         = this.scene.children.filter( (child: THREE.Object3D) => child.type === 'Group' ) as THREE.Group[];
+        
         this.importService.setGroupImport(groups);
+
+
+
+        console.log("imported scene",this.scene);
 
         const threeGroups: ThreeGroup[] = groups.map( (group: THREE.Group) => {return {name: group.userData['name'], group}; })
 
@@ -526,14 +552,10 @@ export class SceneService {
         this.allGroups = threeGroups;
     }
 
-    updateLookup(): void {
+    updateLookup(camera: CameraData): void {
         // Three.js cameras do not persist their lookAt target when serializing a scene.
         // Maintain the target coordinates separately and restore the camera direction after importing.
-        const lookAtVector = new THREE.Vector3(
-                                    this.controlsService.cameraLaXPosition(),
-                                    this.controlsService.cameraLaYPosition(),
-                                    this.controlsService.cameraLaZPosition(),
-                                );
+        const lookAtVector = new THREE.Vector3(camera.cameraLaX, camera.cameraLaY, camera.cameraLaZ);
 
         this.camera.lookAt(lookAtVector);
     }

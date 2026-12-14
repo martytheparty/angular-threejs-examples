@@ -1,11 +1,9 @@
 import { 
   signal,
   Injectable,
-  WritableSignal,
-  untracked
+  WritableSignal
 } from '@angular/core';
-import { fromEvent } from 'rxjs';
-import { GroupData, ThreeGroup } from '../interfaces';
+import { CameraData, GroupData, ThreeGroup } from '../interfaces';
 import { MaterialType } from '../classes/material/material-class';
 import { MeshType } from '../classes/mesh/mesh';
 import { GeometryType } from '../classes/geometry/geometry-class';
@@ -68,6 +66,21 @@ export class ControlsService {
   cameraLaYPosition: WritableSignal<number> = signal<number>(0);
   cameraLaZPosition: WritableSignal<number> = signal<number>(0);
 
+  cameraSelectedIndex: WritableSignal<number> = signal<number>(0);
+
+  cameras: WritableSignal<CameraData[]> = signal<CameraData[]>(
+    [
+      {
+        cameraLaX: 0,
+        cameraLaY: 0,
+        cameraLaZ: 0,
+        cameraX: 0,
+        cameraY: 0,
+        cameraZ: 5
+      }
+    ]
+  );
+
   animationXFocalPoint: WritableSignal<number> = signal<number>(0);
   animationYFocalPoint: WritableSignal<number> = signal<number>(0);
   animationZFocalPoint: WritableSignal<number> = signal<number>(0);
@@ -118,6 +131,15 @@ export class ControlsService {
     this.animationRotationX.set(userData.animationRotationX);
     this.animationRotationY.set(userData.animationRotationY);
     this.animationRotationZ.set(userData.animationRotationZ);
+    this.animationXRadius.set(userData.animationRotationX);
+    this.animationYRadius.set(userData.animationRotationY);
+    this.animationZRadius.set(userData.animationRotationZ);
+    this.animationXFocalPoint.set(userData.animationOrbitXPosition);
+    this.animationYFocalPoint.set(userData.animationOrbitYPosition);
+    this.animationZFocalPoint.set(userData.animationOrbitZPosition);
+    this.animationYRadius.set(userData.animationRotationY);
+    this.animationZRadius.set(userData.animationRotationZ);
+
     this.selectWireframe.set(userData.wireframe);
     this.setCameraXPosition(userData.cameraX);
     this.setCameraYPosition(userData.cameraY);
@@ -279,12 +301,30 @@ export class ControlsService {
     this.cameraLaZPosition.set(position);
   }
 
-  // animationXFocalPoint: WritableSignal<number> = signal<number>(0);
-  // animationYFocalPoint: WritableSignal<number> = signal<number>(0);
-  // animationZFocalPoint: WritableSignal<number> = signal<number>(0);
-  // animationXRadius: WritableSignal<number> = signal<number>(0);
-  // animationYRadius: WritableSignal<number> = signal<number>(0);
-  // animationZRadius: WritableSignal<number> = signal<number>(0);
+  setCameras(cameras: CameraData[]): void {
+    if (cameras?.length > 0) {
+        this.cameras.set([...cameras]);
+    }
+
+  }
+
+  setSelectedCamera(index: number): void {
+    this.cameraSelectedIndex.set(index);
+  }
+
+  addDefaultCamera() {
+    let cameras = this.cameras();
+    const camera: CameraData =       {
+        cameraLaX: 0,
+        cameraLaY: 0,
+        cameraLaZ: 0,
+        cameraX: 0,
+        cameraY: 0,
+        cameraZ: 5
+      };
+      cameras = [...cameras, camera];
+      this.setCameras(cameras);
+  }
 
   setAnimationXFocalPoint(position: number): void  {
     this.animationXFocalPoint.set(position);

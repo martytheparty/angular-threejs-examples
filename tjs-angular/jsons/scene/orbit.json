@@ -6,9 +6,9 @@
   },
   "geometries": [
     {
-      "uuid": "97eca517-c6a9-43b1-8274-08ed29910680",
+      "uuid": "675a7407-0cb8-4a9e-89a2-30eb26c7ab4a",
       "type": "SphereGeometry",
-      "radius": 3,
+      "radius": 4.1,
       "widthSegments": 32,
       "heightSegments": 32,
       "phiStart": 0,
@@ -17,9 +17,9 @@
       "thetaLength": 3.141592653589793
     },
     {
-      "uuid": "ecde6c31-b236-4526-8b0f-656b484ca09d",
+      "uuid": "3487a2da-4f86-4a5e-974c-ffa8c3ddb690",
       "type": "SphereGeometry",
-      "radius": 0.3,
+      "radius": 1,
       "widthSegments": 32,
       "heightSegments": 32,
       "phiStart": 0,
@@ -28,7 +28,7 @@
       "thetaLength": 3.141592653589793
     },
     {
-      "uuid": "789d7d92-d175-4824-9495-c6cf2f5d64a2",
+      "uuid": "de1217b0-5b90-442c-80f8-3bcd1194af0a",
       "type": "SphereGeometry",
       "radius": 1,
       "widthSegments": 32,
@@ -41,7 +41,7 @@
   ],
   "materials": [
     {
-      "uuid": "76f6dedb-7dbc-460e-8b2e-98593e6a5a07",
+      "uuid": "e8b0f4e4-d10e-4891-9c5d-4e58128c646f",
       "type": "MeshBasicMaterial",
       "color": 16776960,
       "clearcoat": 0,
@@ -57,7 +57,7 @@
       "blendColor": 0
     },
     {
-      "uuid": "f4f5fbcd-08f5-4e86-a99a-39f00eaae0e4",
+      "uuid": "78edc877-48fc-41e8-bab9-d1ade77592a0",
       "type": "MeshBasicMaterial",
       "color": 16777215,
       "clearcoat": 0,
@@ -73,7 +73,7 @@
       "blendColor": 0
     },
     {
-      "uuid": "39ca8ff0-c2bd-4c4f-84d6-3c842efea453",
+      "uuid": "eca821c8-3f83-450f-86e2-60d1af9f21a1",
       "type": "MeshPhongMaterial",
       "color": 65280,
       "emissive": 65280,
@@ -98,7 +98,34 @@
     "type": "Scene",
     "userData": {
       "name": "Simple ThreeJS Scene",
-      "backgroundColor": "#000000"
+      "backgroundColor": "#000000",
+      "cameras": [
+        {
+          "cameraLaX": 0,
+          "cameraLaY": 0,
+          "cameraLaZ": -5,
+          "cameraX": 0,
+          "cameraY": 3,
+          "cameraZ": 5
+        },
+        {
+          "cameraLaX": 0,
+          "cameraLaY": 0,
+          "cameraLaZ": -5,
+          "cameraX": 0,
+          "cameraY": 0,
+          "cameraZ": 9
+        },
+        {
+          "cameraLaX": 0,
+          "cameraLaY": 0,
+          "cameraLaZ": 0,
+          "cameraX": 0,
+          "cameraY": 22,
+          "cameraZ": 5
+        }
+      ],
+      "selectedCamera": 1
     },
     "layers": 1,
     "matrix": [
@@ -250,8 +277,8 @@
               1,
               0
             ],
-            "geometry": "97eca517-c6a9-43b1-8274-08ed29910680",
-            "material": "76f6dedb-7dbc-460e-8b2e-98593e6a5a07"
+            "geometry": "675a7407-0cb8-4a9e-89a2-30eb26c7ab4a",
+            "material": "e8b0f4e4-d10e-4891-9c5d-4e58128c646f"
           }
         ]
       },
@@ -271,7 +298,7 @@
           "rotationZ": 0,
           "positionX": 0,
           "positionY": 0,
-          "positionZ": -3,
+          "positionZ": 6,
           "isAnimated": true,
           "color": "#ffffff",
           "eColor": "#00ff00",
@@ -286,10 +313,10 @@
           "animationRotationZ": 0,
           "animationOrbitXPosition": 0,
           "animationOrbitYPosition": 0,
-          "animationOrbitZPosition": 0,
-          "animationOrbitXRadius": 3,
+          "animationOrbitZPosition": 10,
+          "animationOrbitXRadius": 7,
           "animationOrbitYRadius": 0,
-          "animationOrbitZRadius": -3,
+          "animationOrbitZRadius": 5,
           "cameraX": 0,
           "cameraY": 1.2,
           "cameraZ": 6,
@@ -311,9 +338,9 @@
           0,
           1,
           0,
-          -0.7094969910711753,
+          -4.50923920845659,
           0,
-          2.9148951987440217,
+          6.175617846290578,
           1
         ],
         "up": [
@@ -323,7 +350,7 @@
         ],
         "children": [
           {
-            "uuid": "110dc871-3cd5-476a-aca2-0c83e5f7587e",
+            "uuid": "40c44771-66b0-4580-b52c-89ef603a995e",
             "type": "Mesh",
             "layers": 1,
             "matrix": [
@@ -349,8 +376,8 @@
               1,
               0
             ],
-            "geometry": "ecde6c31-b236-4526-8b0f-656b484ca09d",
-            "material": "f4f5fbcd-08f5-4e86-a99a-39f00eaae0e4"
+            "geometry": "3487a2da-4f86-4a5e-974c-ffa8c3ddb690",
+            "material": "78edc877-48fc-41e8-bab9-d1ade77592a0"
           }
         ]
       },
@@ -370,7 +397,7 @@
           "rotationZ": 0,
           "positionX": 0,
           "positionY": 0,
-          "positionZ": 0,
+          "positionZ": 10,
           "isAnimated": true,
           "color": "#00ff00",
           "eColor": "#00ff00",
@@ -412,7 +439,7 @@
           0,
           0,
           0,
-          0,
+          10,
           1
         ],
         "up": [
@@ -422,7 +449,7 @@
         ],
         "children": [
           {
-            "uuid": "847e8fe2-a348-45ec-8af1-9cc4f603cab2",
+            "uuid": "6d83be56-3946-4747-97d9-65aa44fabd06",
             "type": "Mesh",
             "layers": 1,
             "matrix": [
@@ -448,8 +475,8 @@
               1,
               0
             ],
-            "geometry": "789d7d92-d175-4824-9495-c6cf2f5d64a2",
-            "material": "39ca8ff0-c2bd-4c4f-84d6-3c842efea453"
+            "geometry": "de1217b0-5b90-442c-80f8-3bcd1194af0a",
+            "material": "eca821c8-3f83-450f-86e2-60d1af9f21a1"
           }
         ]
       }
