@@ -1,13 +1,24 @@
 .clock-wrapper {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 8px 12px;
     border: 1px solid #ddd;
     border-radius: 6px;
     background-color: white;
+    margin: 2px;
+    .top-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 8px 12px;
+    }
+    .bottom-row {
+        padding: 8px 12px;
+        display: flex;
+    }
 }
 
 .clock {
     min-width: 100px;
+}
+
+mat-slider {
+  width: 100%;
 }

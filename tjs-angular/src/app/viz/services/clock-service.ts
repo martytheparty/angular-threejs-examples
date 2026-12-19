@@ -1,14 +1,25 @@
-import { Service } from '@angular/core';
+import { effect, inject, Service } from '@angular/core';
+import { SimpleMsgService } from './simple-msg';
 
 @Service()
 export class ClockService {
     private startTime = 0;
     private pausedTime: number = 0;
     private isPaused: boolean = false;
-    private period = 10;  // seconds... 
+    private period = 10;  // seconds...
+    
+    simpleMsgService: SimpleMsgService = inject(SimpleMsgService);
 
     constructor() {
         this.startTime = performance.now();
+
+        effect( () => {
+            if(this.simpleMsgService.pauseSignal()){
+                this.pause();
+            }  else {
+                this.resume();
+            }
+        } )
     }
 
     getAbsoluteElapsedMilliseconds(): number {
@@ -64,7 +75,7 @@ export class ClockService {
     }
 
     setPausedTime(pausedTime: number): void {
-        this.pausedTime = pausedTime;
+        this.pausedTime = pausedTime * 1000;
     }
 
     pause(): void {
