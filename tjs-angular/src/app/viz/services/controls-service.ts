@@ -131,14 +131,12 @@ export class ControlsService {
     this.animationRotationX.set(userData.animationRotationX);
     this.animationRotationY.set(userData.animationRotationY);
     this.animationRotationZ.set(userData.animationRotationZ);
-    this.animationXRadius.set(userData.animationRotationX);
-    this.animationYRadius.set(userData.animationRotationY);
-    this.animationZRadius.set(userData.animationRotationZ);
+    this.animationXRadius.set(userData.animationOrbitXRadius);
+    this.animationYRadius.set(userData.animationOrbitYRadius);
+    this.animationZRadius.set(userData.animationOrbitZRadius);
     this.animationXFocalPoint.set(userData.animationOrbitXPosition);
     this.animationYFocalPoint.set(userData.animationOrbitYPosition);
     this.animationZFocalPoint.set(userData.animationOrbitZPosition);
-    this.animationYRadius.set(userData.animationRotationY);
-    this.animationZRadius.set(userData.animationRotationZ);
 
     this.selectWireframe.set(userData.wireframe);
     this.setCameraXPosition(userData.cameraX);
