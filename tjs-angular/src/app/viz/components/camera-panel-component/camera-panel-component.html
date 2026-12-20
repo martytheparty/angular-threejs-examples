@@ -1,67 +1,109 @@
-<div>
-    <table>
-        <tr><th colspan="4">group/camera: {{controlsService.groupName()}} </th></tr>
-        <tr>
-            <th>&nbsp;</th>
-            <th>r/x</th>
-            <th>g/y</th>
-            <th>b/z</th>
-        </tr>
-        <tr>
-            <td><div>position</div></td>
-            <td>
-                <input 
-                    #xPosition 
-                    type="number" 
-                    (input)="setPosition(xPosition.value, 'x')"
-                    [value]="controlsService.cameraXPosition()"
-                >
-            </td>
-            <td>
-                <input 
-                    #yPosition 
-                    type="number" 
-                    (input)="setPosition(yPosition.value, 'y')"
-                    [value]="controlsService.cameraYPosition()"
-                >
-            </td>
-            <td>
-                <input 
-                    #zPosition
-                    type="number" 
-                    (input)="setPosition(zPosition.value, 'z')"
-                    [value]="controlsService.cameraZPosition()"
-                >
-            </td>
-        </tr>
+@if (controlsService.cameras().length > 0) {
+    <div>
+        <table>
+            <tr><th colspan="4">camera {{this.controlsService.cameraSelectedIndex()}}</th></tr>
+            <tr>
+                <td colspan="4">
+                    <div class="camera-rows">
+                        <table>
+                            @for(camera of controlsService.cameras(); track camera; let i = $index) {
+                                <tr>
+                                    <td colspan="4">
+                                        <div style="display: flex;">
+                                            <div>
+                                                <input
+                                                #cb
+                                                (input)="setSelectedIndex(cb.checked, $index)" 
+                                                [checked]="$index === this.controlsService.cameraSelectedIndex()"
+                                                type="checkbox"
+                                                >
+                                                {{camera.cameraX}},{{camera.cameraY}},{{camera.cameraZ}},{{camera.cameraLaX}},{{camera.cameraLaY}},{{camera.cameraLaZ}}
+                                            </div>
+                                            <div class="action-buttons">
+                                            
+                                                <button mat-icon-button 
+                                                    class="add-button"
+                                                    (click)="addCamera()"
+                                                >
+                                                    <mat-icon>add</mat-icon>
+                                                </button>
+                                                <button mat-icon-button 
+                                                    class="delete-button"
+                                                    (click)="deleteCamera($index)"
+                                                >
+                                                    <mat-icon>delete</mat-icon>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>&nbsp;</th>
+                <th>r/x</th>
+                <th>g/y</th>
+                <th>b/z</th>
+            </tr>
 
-        <tr>
-            <td><div>LookAt position</div></td>
-            <td>
-                <input 
-                    #xLaPosition 
-                    type="number" 
-                    (input)="setLaPosition(xLaPosition.value, 'x')"
-                    [value]="controlsService.cameraLaXPosition()"
-                >
-            </td>
-            <td>
-                <input 
-                    #yLaPosition 
-                    type="number" 
-                    (input)="setLaPosition(yLaPosition.value, 'y')"
-                    [value]="controlsService.cameraLaYPosition()"
-                >
-            </td>
-            <td>
-                <input 
-                    #zLaPosition
-                    type="number" 
-                    (input)="setLaPosition(zLaPosition.value, 'z')"
-                    [value]="controlsService.cameraLaZPosition()"
-                >
-            </td>
-        </tr>
+            <tr>
+                <td><div>position</div></td>
+                <td>
+                    <input 
+                        #xPosition 
+                        type="number" 
+                        (input)="setPosition(xPosition.value, 'x')"
+                        [value]="controlsService.cameras()[this.controlsService.cameraSelectedIndex()].cameraX"
+                    >
+                </td>
+                <td>
+                    <input 
+                        #yPosition 
+                        type="number" 
+                        (input)="setPosition(yPosition.value, 'y')"
+                        [value]="controlsService.cameras()[this.controlsService.cameraSelectedIndex()].cameraY"
+                    >
+                </td>
+                <td>
+                    <input 
+                        #zPosition
+                        type="number" 
+                        (input)="setPosition(zPosition.value, 'z')"
+                        [value]="controlsService.cameras()[this.controlsService.cameraSelectedIndex()].cameraZ"                >
+                </td>
+            </tr>
 
-    </table>
-</div>
+            <tr>
+                <td><div>LookAt position</div></td>
+                <td>
+                    <input 
+                        #xLaPosition 
+                        type="number" 
+                        (input)="setLaPosition(xLaPosition.value, 'x')"
+                        [value]="controlsService.cameras()[this.controlsService.cameraSelectedIndex()].cameraLaX"
+                    >
+                </td>
+                <td>
+                    <input 
+                        #yLaPosition 
+                        type="number" 
+                        (input)="setLaPosition(yLaPosition.value, 'y')"
+                        [value]="controlsService.cameras()[this.controlsService.cameraSelectedIndex()].cameraLaY"
+                    >
+                </td>
+                <td>
+                    <input 
+                        #zLaPosition
+                        type="number" 
+                        (input)="setLaPosition(zLaPosition.value, 'z')"
+                        [value]="controlsService.cameras()[this.controlsService.cameraSelectedIndex()].cameraLaZ"
+                    >
+                </td>
+            </tr>
+
+        </table>
+    </div>
+}

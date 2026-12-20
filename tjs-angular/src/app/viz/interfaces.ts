@@ -51,4 +51,15 @@ export interface GroupData {
 export interface SceneData {
   name: string;
   backgroundColor: string;
+  cameras: CameraData[];
+  selectedCamera: number;
+}
+
+export interface CameraData {
+  cameraX: number;
+  cameraY: number;
+  cameraZ: number;
+  cameraLaX: number;
+  cameraLaY: number;
+  cameraLaZ: number;
 }

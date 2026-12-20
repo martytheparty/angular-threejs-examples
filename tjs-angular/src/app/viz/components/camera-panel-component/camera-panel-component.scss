@@ -10,3 +10,35 @@
     input.colspan3 {
         width: 145px;
     }
+
+    .camera-rows {
+
+        display: block;
+        overflow-y: auto;
+        overflow-x: hidden;
+        max-height: 170px;
+
+        table {
+            position: relative;
+            left: -30px
+        }
+    }
+
+    .action-buttons {
+        position: relative;
+
+        .add-button {
+            position: absolute;
+            left: 25px;
+            top:0px;
+        }
+        .delete-button {
+            position: absolute;
+            left: 60px;
+            top:0px
+        }
+        input {
+            position: absolute;
+        }
+    }
+

@@ -42,20 +42,22 @@ app-animation-component {
 }
 app-mesh-panel-component {
      position: absolute;
-     top: 0px;
+     top: 450px;
      left: 260px;
      width: 260px;
      z-index: 1;
     background-color: antiquewhite;
+    border: 1px solid black;
 }
 
 app-light-panel-component {
      position: absolute;
-     top: 140px;
+     top: 600px;
      left: 260px;
      width: 270px;
      z-index: 1;
     background-color: antiquewhite;
+    border: 1px solid black;
 }
 
 app-material-panel-component {
@@ -78,17 +80,19 @@ app-material-panel-component {
 
 app-camera-panel-component {
      position: absolute;
-     top: 540px;
-     left: 0;
+     top: 0px;
+     left: 262px;
      width: 260px;
+     max-height: 373px;
      z-index: 1;
     background-color: antiquewhite;
+    border: 1px solid black;
 }
 
 app-geometry-panel-component {
     position: absolute;
-    top: 210px;
-    left: 260px;
+    top: 175px;
+    left: 262px;
     width: 260px;
     z-index: 1;
     background-color: antiquewhite;
@@ -151,6 +155,16 @@ app-geometry-panel-component {
 }
 .material {
     app-material-panel-component {
+        display: none;
+    }
+}
+.camera {
+    app-camera-panel-component {
+        display: none;
+    }
+}
+.geometry {
+    app-geometry-panel-component {
         display: none;
     }
 }
